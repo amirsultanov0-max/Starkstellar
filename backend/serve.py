@@ -1,0 +1,199 @@
+"""Serve the offline reviewer UI and generated outputs from the project root."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import argparse
+import json
+import secrets
+import subprocess
+import threading
+import re
+from datetime import datetime, timezone
+from email.parser import BytesParser
+from email.policy import default
+from urllib.parse import parse_qs, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT / "runs"
+RUN_STATUS = {}
+RUN_LOCK = threading.Lock()
+ANNOTATIONS = ROOT / "annotations"
+ANNOTATION_LOCK = threading.Lock()
+MAX_UPLOAD = 350 * 1024 * 1024
+
+def process_run(run_id, fields):
+    base = RUNS / run_id
+    command = [str(ROOT / "backend/qgis_python.sh"), str(ROOT / "backend/detect.py"),
+               "--before", str(base / "input/before.tif"), "--after", str(base / "input/after.tif"),
+               "--aoi", str(base / "input" / fields["boundary_file"]), "--period-1", fields["period_1"],
+               "--period-2", fields["period_2"], "--out", str(base / "outputs")]
+    for name, option in (("scl_before", "--scl-before"), ("scl_after", "--scl-after")):
+        if fields.get(name):
+            command.extend((option, str(base / "input" / (name + ".tif"))))
+    try:
+        completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=900)
+        if completed.returncode:
+            status={"state":"error", "message":(completed.stderr or completed.stdout)[-1200:]}
+        else:
+            status={"state":"ready", "message":completed.stdout[-500:]}
+    except Exception as exc:
+        status={"state":"error", "message":str(exc)}
+    with RUN_LOCK:
+        RUN_STATUS[run_id]=status
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def do_GET(self):
+        parsed=urlsplit(self.path)
+        if parsed.path == "/api/evidence":
+            from evidence import get_evidence
+
+            params = parse_qs(parsed.query)
+            run = params.get("run", ["pilot"])[0]
+            site = params.get("site", [None])[0]
+
+            try:
+                results = get_evidence(run, site)
+                return self.json_response(200, {
+                    "count": len(results),
+                    "sites": results
+                })
+            except (FileNotFoundError, LookupError) as exc:
+                return self.json_response(404, {
+                    "error": str(exc)
+                })
+            except ValueError as exc:
+                return self.json_response(400, {
+                    "error": str(exc)
+                })
+            except Exception as exc:
+                return self.json_response(500, {
+                    "error": str(exc)
+                })
+
+        if parsed.path == "/api/runs":
+            result=[]
+            for folder in sorted(RUNS.glob("*"),reverse=True) if RUNS.exists() else []:
+                config=folder/"outputs/run_config.json"
+                if not re.fullmatch(r"[a-f0-9]{12}",folder.name) or not config.exists():
+                    continue
+                try:
+                    data=json.loads(config.read_text())
+                    result.append({"id":folder.name,"period_1":data["period_1"],"period_2":data["period_2"]})
+                except (OSError,KeyError,ValueError):
+                    continue
+            return self.json_response(200,{"runs":result})
+        if parsed.path == "/api/annotations":
+            params=parse_qs(parsed.query)
+            run=params.get("run",[""])[0]
+            if run!="pilot" and not re.fullmatch(r"[a-f0-9]{12}",run):
+                return self.json_response(400,{"error":"Invalid run"})
+            path=ANNOTATIONS/(run+".json")
+            with ANNOTATION_LOCK:
+                data=json.loads(path.read_text()) if path.exists() else {}
+            site=params.get("site",[""])[0]
+            if site:
+                return self.json_response(200,data.get(site,{}))
+            return self.json_response(200,data)
+        if parsed.path == "/api/status":
+            run_id=parse_qs(parsed.query).get("id",[""])[0]
+            with RUN_LOCK:
+                status=RUN_STATUS.get(run_id)
+            return self.json_response(200 if status else 404, status or {"error":"Unknown run"})
+        if self.path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/app/index.html")
+            self.end_headers()
+            return
+        super().do_GET()
+
+    def json_response(self, code, obj):
+        body=json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        if self.path == "/api/annotations":
+            try:
+                length=int(self.headers.get("Content-Length","0"))
+                if not 0<length<=8192:return self.json_response(413,{"error":"Note is too large"})
+                item=json.loads(self.rfile.read(length))
+                run=item.get("run","");site=item.get("site_id","")
+                label=item.get("label","");note=item.get("note","")
+                if run!="pilot" and not re.fullmatch(r"[a-f0-9]{12}",run):
+                    return self.json_response(400,{"error":"Invalid run"})
+                if not re.fullmatch(r"CHG-\d{5}",site) or label not in ("possible_construction","agricultural_change","uncertain"):
+                    return self.json_response(400,{"error":"Invalid site or visual label"})
+                if not isinstance(note,str) or len(note)>2000:
+                    return self.json_response(400,{"error":"Note must be at most 2000 characters"})
+                queue=ROOT/("outputs" if run=="pilot" else f"runs/{run}/outputs")/"review_queue.json"
+                if not queue.exists() or site not in {s["site_id"] for s in json.loads(queue.read_text())}:
+                    return self.json_response(404,{"error":"Site does not exist in this run"})
+                ANNOTATIONS.mkdir(exist_ok=True)
+                path=ANNOTATIONS/(run+".json")
+                with ANNOTATION_LOCK:
+                    data=json.loads(path.read_text()) if path.exists() else {}
+                    saved={"label":label,"note":note.strip(),"saved_at":datetime.now(timezone.utc).isoformat()}
+                    data[site]=saved
+                    temporary=path.with_suffix(".tmp")
+                    temporary.write_text(json.dumps(data,indent=2)+"\n")
+                    temporary.replace(path)
+                return self.json_response(200,{"site_id":site,**saved})
+            except (ValueError,OSError,KeyError) as exc:
+                return self.json_response(400,{"error":str(exc)})
+        if self.path != "/api/import":
+            return self.json_response(404,{"error":"Unknown endpoint"})
+        try:
+            length=int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= MAX_UPLOAD:
+                return self.json_response(413,{"error":"Upload must be under 350 MB"})
+            ctype=self.headers.get("Content-Type", "")
+            if not ctype.startswith("multipart/form-data;"):
+                return self.json_response(400,{"error":"Expected multipart form"})
+            message=BytesParser(policy=default).parsebytes(
+                b"Content-Type: " + ctype.encode() + b"\r\nMIME-Version: 1.0\r\n\r\n" + self.rfile.read(length))
+            if not message.is_multipart():
+                return self.json_response(400,{"error":"Invalid multipart body"})
+            fields={};files={}; filenames={}
+            for part in message.iter_parts():
+                name=part.get_param("name",header="content-disposition")
+                if name in ("before","after","boundary","scl_before","scl_after"):
+                    filename=part.get_filename() or ""
+                    allowed=(".gpkg", ".geojson") if name=="boundary" else (".tif", ".tiff")
+                    if not filename.lower().endswith(allowed):
+                        return self.json_response(400,{"error":f"{name} needs a {allowed} file"})
+                    files[name]=part.get_payload(decode=True)
+                    filenames[name]=filename.lower()
+                elif name in ("period_1","period_2"):
+                    fields[name]=part.get_content().strip()
+            if not all(name in files for name in ("before","after","boundary")) or not all(name in fields for name in ("period_1","period_2")):
+                return self.json_response(400,{"error":"Two images, boundary and both dates are required"})
+            import datetime
+            for name in ("period_1","period_2"):
+                datetime.date.fromisoformat(fields[name])
+            if fields["period_1"] >= fields["period_2"]:
+                return self.json_response(400,{"error":"The before date must precede the after date"})
+            run_id=secrets.token_hex(6)
+            folder=RUNS / run_id / "input"
+            folder.mkdir(parents=True)
+            fields["boundary_file"]="boundary.geojson" if filenames["boundary"].endswith(".geojson") else "boundary.gpkg"
+            for name,data in files.items():
+                local_name=fields["boundary_file"] if name=="boundary" else name+".tif"
+                (folder / local_name).write_bytes(data)
+            with RUN_LOCK:
+                RUN_STATUS[run_id]={"state":"processing", "message":"Checking and processing imagery"}
+            threading.Thread(target=process_run,args=(run_id,{**fields,**{name:True for name in files}}),daemon=True).start()
+            return self.json_response(202,{"run_id":run_id,"state":"processing"})
+        except Exception as exc:
+            return self.json_response(400,{"error":str(exc)})
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--port",type=int,default=8765)
+    args=parser.parse_args()
+    print(f"Review app: http://localhost:{args.port}",flush=True)
+    ThreadingHTTPServer(("127.0.0.1",args.port),Handler).serve_forever()

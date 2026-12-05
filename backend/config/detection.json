@@ -1,0 +1,14 @@
+{
+  "method_version": "s2_spectral_texture_v2_exploratory",
+  "minimum_area_m2": 1000,
+  "bright_strong": 0.055,
+  "bright_moderate": 0.028,
+  "bright_weak": 0.018,
+  "ndvi_drop_moderate": -0.10,
+  "ndvi_drop_weak": -0.06,
+  "ndbi_gain": 0.10,
+  "crop_texture_max": 0.018,
+  "crop_prevegetated_min": 0.55,
+  "valid_scl_classes": [4, 5, 6, 7],
+  "development_note": "Texture crop filtering informed by development examples and separate visual inspection of top field sites. A baseline validation run was already viewed; later diagnostics are exploratory, not clean held-out evaluation."
+}

@@ -1,0 +1,50 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+uzspace_ch2_new_tashkent_pack/
+runs/
+annotations/
+.venv-ml/
+
+# Python
+.pytest_cache/
+
+# Virtual environments
+
+# macOS
+
+# SQLite temporary files
+*.gpkg-shm
+*.gpkg-wal
+
+# External training datasets
+ml/data/external/
+
+# Training data and generated artifacts
+ml/data/processed/
+ml/data/external/
+ml/checkpoints/
+ml/experiments/v1_inference/
+outputs/
+runs/
+annotations/
+
+# Local credentials
+.env
+.env.*
+*.pem
+*.key
+
+# System and environment
+.DS_Store
+.venv-ml/
+__pycache__/
+*.pyc
+
+# Local research data
+ml/data/*.png
+ml/data/*.npy
+*.gpkg
+*.qgz
+docs/*.pdf
