@@ -1,0 +1,14 @@
+**
+!requirements.txt
+!app/
+!app/*.html
+!app/*.css
+!app/*.js
+!app/reports-enhancement/
+!app/reports-enhancement/*.css
+!app/reports-enhancement/*.js
+!backend/
+!backend/*.py
+!ml/
+!ml/v3/
+!ml/v3/research_studio.py

@@ -1,0 +1,17 @@
+{
+  "name": "starkstellar-mvp-preview",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "preview_urls": false,
+  "containers": [
+    {
+      "class_name": "StarkstellarContainer",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "STARKSTELLAR", "class_name": "StarkstellarContainer" }]
+  },
+  "exports": { "StarkstellarContainer": { "type": "durable-object", "storage": "sqlite" } }
+}

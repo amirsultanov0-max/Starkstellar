@@ -1,0 +1,80 @@
+
+/* STARKSTELLAR — Cinematic crossfade */
+
+html {
+    background: #080e17;
+    scroll-behavior: auto !important;
+}
+
+body {
+    transition: none !important;
+}
+
+.page.active,
+.page.stellar-enter,
+.page.stellar-soft-enter,
+.page.active .page-heading {
+    animation: none !important;
+}
+
+/* Prevent automatic movement and resizing */
+
+::view-transition-group(*) {
+    animation-duration: 450ms !important;
+    animation-timing-function: ease-in-out !important;
+}
+
+::view-transition-image-pair(root) {
+    isolation: isolate;
+}
+
+::view-transition-old(root) {
+    animation: stellarExit 450ms ease-in-out both !important;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    animation: stellarEnter 450ms ease-in-out both !important;
+    mix-blend-mode: normal;
+}
+
+@keyframes stellarExit {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes stellarEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Keep navigation geometry stable */
+
+.topbar {
+    view-transition-name: none !important;
+    transition: none !important;
+}
+
+.primary-nav button {
+    transition: color .2s ease !important;
+}
+
+/* Avoid a white background during video loading */
+
+#orbitalLanding {
+    background-color: #080e17 !important;
+}
+
+.stellar-earth-video {
+    animation: none !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+

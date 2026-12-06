@@ -1,0 +1,206 @@
+
+/* STARKSTELLAR — Scientific Reports */
+
+body:has(#page-results.active) {
+    background: #0b1119 !important;
+}
+
+/* Unified navigation */
+
+body:has(#page-results.active) .topbar {
+    background: #0b1119 !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
+body:has(#page-results.active) .topbar .brand * {
+    color: #f1f4f7 !important;
+}
+
+body:has(#page-results.active) .primary-nav button {
+    position: relative;
+    color: rgba(255,255,255,.62) !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+body:has(#page-results.active) .primary-nav button.active {
+    color: #fff !important;
+}
+
+body:has(#page-results.active) .primary-nav button.active::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: #fff;
+}
+
+body:has(#page-results.active) .topbar > :last-child:not(nav) {
+    background: rgba(255,255,255,.05) !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    color: #cedbd7 !important;
+}
+
+/* Workspace */
+
+#page-results.active {
+    background: transparent !important;
+    color: #e7edf3;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-top: 38px;
+    padding-bottom: 64px;
+}
+
+#page-results .page-heading {
+    margin-bottom: 30px;
+}
+
+#page-results .page-heading h1 {
+    font-size: clamp(32px, 3.5vw, 54px);
+    font-weight: 450;
+    letter-spacing: -.045em;
+    color: #f2f5f8 !important;
+}
+
+#page-results .page-heading p {
+    color: #95a4b2 !important;
+}
+
+/* Consistent analytical panels */
+
+#page-results .metric-card,
+#page-results .content-card {
+    background: #111b26 !important;
+    border: 1px solid #263442 !important;
+    border-radius: 14px;
+    box-shadow: none !important;
+}
+
+#page-results .metric-card {
+    padding: 24px;
+}
+
+#page-results .metric-card strong {
+    color: #f1f5f9 !important;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 450;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-results h2,
+#page-results h3,
+#page-results b {
+    color: #e7edf3 !important;
+}
+
+#page-results p,
+#page-results small {
+    color: #9babb9 !important;
+    line-height: 1.65;
+}
+
+#page-results .overview-metrics {
+    gap: 14px;
+}
+
+#page-results .results-grid {
+    gap: 16px;
+}
+
+#page-results .content-card {
+    padding: 26px;
+}
+
+/* Download centre */
+
+#page-results .download-list a {
+    background: #17232f !important;
+    border: 1px solid #2a3946 !important;
+    color: #e1eaf2 !important;
+    border-radius: 10px;
+    transition: background .2s ease,
+                border-color .2s ease;
+}
+
+#page-results .download-list a:hover {
+    background: #202e3c !important;
+    border-color: #526c83 !important;
+}
+
+#page-results .download-list a strong {
+    color: #e7edf3 !important;
+}
+
+#page-results .download-list a span {
+    color: #b5c9db !important;
+}
+
+/* Scientific limitations */
+
+#page-results .limitation {
+    background: rgba(187,151,81,.07) !important;
+    border: 1px solid rgba(187,151,81,.23) !important;
+    border-radius: 12px;
+}
+
+#page-results .limitation h3 {
+    color: #dfc58d !important;
+}
+
+/* Research report tables */
+
+#page-results table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-results th {
+    text-align: left;
+    font-weight: 500;
+    color: #a9b9c8;
+}
+
+#page-results th,
+#page-results td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #2b3946;
+}
+
+#page-results td {
+    color: #d8e2ec;
+}
+
+#page-results tbody tr:hover {
+    background: rgba(255,255,255,.025);
+}
+
+#page-results a:focus-visible {
+    outline: 2px solid #94b7d5;
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    #page-results.active {
+        padding: 20px 14px 90px;
+    }
+
+    #page-results .content-card {
+        padding: 18px;
+    }
+
+    #page-results .overview-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    #page-results .results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

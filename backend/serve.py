@@ -3,14 +3,17 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
 import json
+import os
 import secrets
 import subprocess
+import sys
 import threading
 import re
 from datetime import datetime, timezone
 from email.parser import BytesParser
 from email.policy import default
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
+from supabase_cloud import CloudError, FILES, REVIEWS, RUNS as CLOUD_RUNS, load_cloud
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
@@ -19,10 +22,39 @@ RUN_LOCK = threading.Lock()
 ANNOTATIONS = ROOT / "annotations"
 ANNOTATION_LOCK = threading.Lock()
 MAX_UPLOAD = 350 * 1024 * 1024
+CLOUD = None
+CONTAINER_ORIGIN = None
+RUN_ID = r"[a-f0-9]{12}"
+CLASSIFIED_EXPORT = (
+    "research_evidence/experiments/v3/classification/"
+    "v35_20261206_000835_645592/inference/classified_candidates.gpkg"
+)
+
+
+def ensure_file(relative):
+    path = ROOT / relative
+    if CLOUD and not path.is_file():
+        record = next(CLOUD.rows(FILES, order="path", path=f"eq.{relative}"), None)
+        if record:
+            try:
+                CLOUD.download(path, record)
+            except FileExistsError:
+                pass
+    return path
+
+
+def save_run(run_id, fields, status):
+    CLOUD.save(CLOUD_RUNS, {
+        "id": run_id, "period_1": fields["period_1"], "period_2": fields["period_2"],
+        "updated_at": datetime.now(timezone.utc).isoformat(), **status,
+    })
 
 def process_run(run_id, fields):
     base = RUNS / run_id
-    command = [str(ROOT / "backend/qgis_python.sh"), str(ROOT / "backend/detect.py"),
+    interpreter = (
+        str(ROOT / "backend/qgis_python.sh") if sys.platform == "darwin" else sys.executable
+    )
+    command = [interpreter, str(ROOT / "backend/detect.py"),
                "--before", str(base / "input/before.tif"), "--after", str(base / "input/after.tif"),
                "--aoi", str(base / "input" / fields["boundary_file"]), "--period-1", fields["period_1"],
                "--period-2", fields["period_2"], "--out", str(base / "outputs")]
@@ -30,25 +62,95 @@ def process_run(run_id, fields):
         if fields.get(name):
             command.extend((option, str(base / "input" / (name + ".tif"))))
     try:
-        completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=900)
+        if CLOUD:
+            save_run(run_id, fields, {"state": "processing", "message": "Uploading input imagery"})
+            for path in sorted((base / "input").iterdir()):
+                CLOUD.upload(path)
+        worker_env = {key: value for key, value in os.environ.items()
+                      if key != "SUPABASE_SECRET_KEY"}
+        completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True,
+                                   timeout=900, env=worker_env)
         if completed.returncode:
             status={"state":"error", "message":(completed.stderr or completed.stdout)[-1200:]}
         else:
+            if CLOUD:
+                for path in sorted((base / "outputs").rglob("*")):
+                    if path.is_file():
+                        CLOUD.upload(path)
             status={"state":"ready", "message":completed.stdout[-500:]}
     except Exception as exc:
         status={"state":"error", "message":str(exc)}
+    if CLOUD:
+        try:
+            save_run(run_id, fields, status)
+        except CloudError as exc:
+            status = {"state": "error", "message": str(exc)}
     with RUN_LOCK:
         RUN_STATUS[run_id]=status
 
 class Handler(SimpleHTTPRequestHandler):
+    @property
+    def cloud(self):
+        return CLOUD
+
+    @property
+    def hosted(self):
+        return CONTAINER_ORIGIN is not None
+
+    ensure_file = staticmethod(ensure_file)
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        if CLOUD:
+            port = self.server.server_address[1]
+            host = self.headers.get("Host", "").lower()
+            allowed = ("container", f"container:{port}") if self.hosted else (
+                f"localhost:{port}", f"127.0.0.1:{port}"
+            )
+            if host not in allowed:
+                self.send_error(403)
+                return False
+        return True
+
+    def send_head(self):
+        relative = unquote(urlsplit(self.path).path).lstrip("/")
+        path = ROOT / relative
+        allowed = (
+            relative.startswith("app/") or relative.startswith("outputs/")
+            or re.fullmatch(rf"runs/{RUN_ID}/outputs/.+", relative)
+            or relative == CLASSIFIED_EXPORT
+        )
+        if (not allowed or any(part.startswith(".") for part in relative.split("/"))
+                or not path.resolve().is_relative_to(ROOT)
+                or path.resolve() != path.absolute() or path.is_dir()):
+            self.send_error(404)
+            return None
+        try:
+            ensure_file(relative)
+        except (CloudError, OSError):
+            self.send_error(503, "Could not load project file")
+            return None
+        return super().send_head()
+
     def do_GET(self):
+        try:
+            self.get_request()
+        except CloudError as exc:
+            self.json_response(503, {"error": str(exc)})
+
+    def get_request(self):
         if self.path.split("?",1)[0] == "/research-studio" or self.path.startswith("/research-studio/"):
             from studio_bridge import serve
             return serve(self, "GET")
         parsed=urlsplit(self.path)
+        if self.hosted and parsed.path == "/health":
+            return self.json_response(200, {"status": "ready"})
+        if parsed.path == "/app/":
+            self.path = "/app/index.html"
         if parsed.path == "/api/evidence":
             from evidence import get_evidence
 
@@ -57,6 +159,9 @@ class Handler(SimpleHTTPRequestHandler):
             site = params.get("site", [None])[0]
 
             try:
+                if run == "pilot" or re.fullmatch(RUN_ID, run):
+                    folder = "outputs" if run == "pilot" else f"runs/{run}/outputs"
+                    ensure_file(f"{folder}/candidate_sites.gpkg")
                 results = get_evidence(run, site)
                 return self.json_response(200, {
                     "count": len(results),
@@ -70,12 +175,18 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.json_response(400, {
                     "error": str(exc)
                 })
+            except CloudError:
+                raise
             except Exception as exc:
                 return self.json_response(500, {
                     "error": str(exc)
                 })
 
         if parsed.path == "/api/runs":
+            if CLOUD:
+                runs = list(CLOUD.rows(CLOUD_RUNS, order="id.desc", state="eq.ready",
+                                       select="id,period_1,period_2"))
+                return self.json_response(200, {"runs": runs})
             result=[]
             for folder in sorted(RUNS.glob("*"),reverse=True) if RUNS.exists() else []:
                 config=folder/"outputs/run_config.json"
@@ -93,9 +204,19 @@ class Handler(SimpleHTTPRequestHandler):
             if run!="pilot" and not re.fullmatch(r"[a-f0-9]{12}",run):
                 return self.json_response(400,{"error":"Invalid run"})
             path=ANNOTATIONS/(run+".json")
-            with ANNOTATION_LOCK:
-                data=json.loads(path.read_text()) if path.exists() else {}
             site=params.get("site",[""])[0]
+            if CLOUD:
+                if site and not re.fullmatch(r"CHG-[0-9]{5}", site):
+                    return self.json_response(400, {"error": "Invalid site"})
+                filters = {"site_id": f"eq.{site}"} if site else {}
+                data = {
+                    row.pop("site_id"): row
+                    for row in CLOUD.rows(REVIEWS, order="site_id", run_id=f"eq.{run}",
+                                          select="site_id,label,note,saved_at", **filters)
+                }
+            else:
+                with ANNOTATION_LOCK:
+                    data=json.loads(path.read_text()) if path.exists() else {}
             if site:
                 return self.json_response(200,data.get(site,{}))
             return self.json_response(200,data)
@@ -103,6 +224,9 @@ class Handler(SimpleHTTPRequestHandler):
             run_id=parse_qs(parsed.query).get("id",[""])[0]
             with RUN_LOCK:
                 status=RUN_STATUS.get(run_id)
+            if CLOUD and not status and re.fullmatch(RUN_ID, run_id):
+                status = next(CLOUD.rows(CLOUD_RUNS, order="id", id=f"eq.{run_id}",
+                                         select="state,message"), None)
             return self.json_response(200 if status else 404, status or {"error":"Unknown run"})
         if self.path == "/":
             self.send_response(302)
@@ -120,6 +244,15 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
+        if CLOUD:
+            port = self.server.server_address[1]
+            origin = self.headers.get("Origin")
+            if self.hosted:
+                valid_origin = origin == CONTAINER_ORIGIN
+            else:
+                valid_origin = not origin or origin in (f"http://localhost:{port}", f"http://127.0.0.1:{port}")
+            if not valid_origin:
+                return self.json_response(403, {"error": "Submit changes from the Starkstellar dashboard"})
         if self.path.split("?",1)[0] == "/research-studio" or self.path.startswith("/research-studio/"):
             from studio_bridge import serve
             return serve(self, "POST")
@@ -136,20 +269,26 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.json_response(400,{"error":"Invalid site or visual label"})
                 if not isinstance(note,str) or len(note)>2000:
                     return self.json_response(400,{"error":"Note must be at most 2000 characters"})
-                queue=ROOT/("outputs" if run=="pilot" else f"runs/{run}/outputs")/"review_queue.json"
+                folder = "outputs" if run == "pilot" else f"runs/{run}/outputs"
+                queue = ensure_file(f"{folder}/review_queue.json")
                 if not queue.exists() or site not in {s["site_id"] for s in json.loads(queue.read_text())}:
                     return self.json_response(404,{"error":"Site does not exist in this run"})
+                saved={"label":label,"note":note.strip(),"saved_at":datetime.now(timezone.utc).isoformat()}
+                if CLOUD:
+                    CLOUD.save(REVIEWS, {"run_id": run, "site_id": site, **saved})
+                    return self.json_response(200, {"site_id": site, **saved})
                 ANNOTATIONS.mkdir(exist_ok=True)
                 path=ANNOTATIONS/(run+".json")
                 with ANNOTATION_LOCK:
                     data=json.loads(path.read_text()) if path.exists() else {}
-                    saved={"label":label,"note":note.strip(),"saved_at":datetime.now(timezone.utc).isoformat()}
                     data[site]=saved
                     temporary=path.with_suffix(".tmp")
                     temporary.write_text(json.dumps(data,indent=2)+"\n")
                     temporary.replace(path)
                 return self.json_response(200,{"site_id":site,**saved})
-            except (ValueError,OSError,KeyError) as exc:
+            except CloudError as exc:
+                return self.json_response(503, {"error": str(exc)})
+            except (ValueError,OSError,KeyError,TypeError) as exc:
                 return self.json_response(400,{"error":str(exc)})
         if self.path != "/api/import":
             return self.json_response(404,{"error":"Unknown endpoint"})
@@ -200,6 +339,16 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--port",type=int,default=8765)
+    parser.add_argument("--container", action="store_true")
     args=parser.parse_args()
+    CLOUD = load_cloud()
+    host = "127.0.0.1"
+    if args.container:
+        CONTAINER_ORIGIN = os.environ.get("STARKSTELLAR_ORIGIN", "")
+        parsed = urlsplit(CONTAINER_ORIGIN)
+        if not CLOUD or parsed.scheme != "https" or not parsed.hostname or CONTAINER_ORIGIN != f"https://{parsed.hostname}":
+            raise SystemExit("Container mode requires Supabase and an HTTPS STARKSTELLAR_ORIGIN.")
+        CLOUD.check_private_bucket()
+        host = "0.0.0.0"
     print(f"Review app: http://localhost:{args.port}",flush=True)
-    ThreadingHTTPServer(("127.0.0.1",args.port),Handler).serve_forever()
+    ThreadingHTTPServer((host,args.port),Handler).serve_forever()

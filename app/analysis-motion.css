@@ -1,0 +1,291 @@
+
+/* STARKSTELLAR — Full-screen Analysis background */
+
+body:has(#page-comparisons.active) {
+    background: #101923 !important;
+}
+
+body:has(#page-comparisons.active)::before,
+body:has(#page-comparisons.active)::after {
+    content: none !important;
+}
+
+#page-comparisons.active {
+    isolation: isolate;
+    position: relative;
+    overflow: visible !important;
+    background: transparent !important;
+    min-height: calc(100svh - 72px);
+}
+
+#page-comparisons.active::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: -2 !important;
+    pointer-events: none;
+    background: url("./assets/cinematic/analysis-orbit.jpg")
+        center center / cover no-repeat !important;
+    opacity: 1 !important;
+    filter: none !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+#page-comparisons.active::after {
+    content: none !important;
+}
+
+#page-comparisons .page-heading,
+#page-comparisons .page-heading * {
+    background-image: none !important;
+}
+
+#page-comparisons .page-heading::before,
+#page-comparisons .page-heading::after {
+    content: none !important;
+}
+
+#page-comparisons h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 12px rgba(0,0,0,.5);
+}
+
+#page-comparisons .page-heading p {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+
+/* Final cinematic corrections */
+
+body:has(#page-comparisons.active) .topbar {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: sticky !important;
+    top: 0;
+    z-index: 1000 !important;
+    background: rgba(10,18,30,.78) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    color: #fff !important;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+body:has(#page-comparisons.active) .topbar strong,
+body:has(#page-comparisons.active) .topbar small,
+body:has(#page-comparisons.active) .topbar .brand,
+body:has(#page-comparisons.active) .primary-nav button {
+    color: rgba(255,255,255,.8) !important;
+}
+
+body:has(#page-comparisons.active) .primary-nav button.active {
+    color: #fff !important;
+    border-bottom-color: #fff !important;
+}
+
+/* Remove previous satellite texture */
+
+#page-comparisons [class*="hero"],
+#page-comparisons [class*="heading"],
+#page-comparisons [class*="header"] {
+    background: transparent !important;
+}
+
+#page-comparisons [class*="hero"]::before,
+#page-comparisons [class*="hero"]::after,
+#page-comparisons [class*="heading"]::before,
+#page-comparisons [class*="heading"]::after,
+#page-comparisons [class*="header"]::before,
+#page-comparisons [class*="header"]::after {
+    content: none !important;
+    background: none !important;
+}
+
+/* Keep all foreground content above the background */
+
+#page-comparisons.active > * {
+    position: relative;
+    z-index: 2;
+}
+
+#page-comparisons.active::before {
+    background-position: center center !important;
+    image-rendering: auto;
+}
+
+#page-comparisons h1 {
+    color: white !important;
+    letter-spacing: -.045em;
+}
+
+#page-comparisons [class*="heading"] p,
+#page-comparisons [class*="hero"] p,
+#page-comparisons [class*="header"] p {
+    color: rgba(255,255,255,.85) !important;
+}
+
+/* Tabs */
+
+#page-comparisons [class*="tab"] button,
+#page-comparisons button[role="tab"] {
+    color: #fff !important;
+}
+
+#page-comparisons button[role="tab"][aria-selected="true"] {
+    border-bottom-color: #fff !important;
+}
+
+/* Advanced settings */
+
+#page-comparisons details {
+    background: rgba(255,255,255,.94) !important;
+    border-radius: 12px;
+    backdrop-filter: blur(16px);
+}
+
+#page-comparisons summary {
+    color: #263b36 !important;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 768px) {
+    body:has(#page-comparisons.active) .mobile-nav {
+        z-index: 1000 !important;
+    }
+}
+
+
+/* Remove legacy satellite banner */
+
+#page-comparisons .analysis-intro {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#page-comparisons .analysis-intro::before,
+#page-comparisons .analysis-intro::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+
+#page-comparisons .analysis-intro h1 {
+    color: #fff !important;
+}
+
+#page-comparisons .analysis-intro p {
+    color: rgba(255,255,255,.85) !important;
+}
+
+/* Cinematic navigation */
+
+body:has(#page-comparisons.active) .topbar {
+    position: relative !important;
+    z-index: 9999 !important;
+    background: rgba(9,15,25,.92) !important;
+}
+
+body:has(#page-comparisons.active) .topbar .brand * {
+    color: #fff !important;
+}
+
+/* Readable tabs */
+
+#page-comparisons .analysis-tabs {
+    border-bottom-color: rgba(255,255,255,.3) !important;
+}
+
+#page-comparisons .analysis-tabs button {
+    color: rgba(255,255,255,.8) !important;
+}
+
+#page-comparisons .analysis-tabs button.active {
+    color: #fff !important;
+    border-bottom-color: #fff !important;
+}
+
+#page-comparisons .analysis-tabs button::after {
+    background: #fff !important;
+}
+
+
+/* Unified cinematic navigation */
+
+body:has(#page-comparisons.active) .topbar {
+    position: relative !important;
+    z-index: 9999 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body:has(#page-comparisons.active) .topbar::before,
+body:has(#page-comparisons.active) .topbar::after {
+    content: none !important;
+}
+
+body:has(#page-comparisons.active) .primary-nav button {
+    background: transparent !important;
+    color: rgba(255,255,255,.65) !important;
+    border: none !important;
+    position: relative;
+}
+
+body:has(#page-comparisons.active) .primary-nav button.active {
+    color: #fff !important;
+}
+
+body:has(#page-comparisons.active) .primary-nav button.active::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: #fff !important;
+}
+
+body:has(#page-comparisons.active) #baseline-pill,
+body:has(#page-comparisons.active) .baseline-pill,
+body:has(#page-comparisons.active) #baselinePill {
+    visibility: hidden !important;
+}
+
+/* Continuous background behind navigation */
+
+body:has(#page-comparisons.active) {
+    background: #101923 url("./assets/cinematic/analysis-orbit.jpg")
+        center center / cover no-repeat fixed !important;
+}
+
+#page-comparisons.active::before {
+    content: none !important;
+}
+
+
+body:has(#page-comparisons.active) {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5,12,22,.15),
+            rgba(5,12,22,.25)
+        ),
+        url("./assets/cinematic/analysis-orbit.jpg")
+        center 25% / cover no-repeat fixed !important;
+}
+
+
+/* Hide model status on cinematic Analysis page */
+
+body:has(#page-comparisons.active) .topbar > :last-child:not(nav) {
+    visibility: hidden !important;
+}
+

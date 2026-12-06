@@ -10,14 +10,26 @@ import html
 PREFIX = '/research-studio/'
 POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix='research-studio')
 MODULE = None
+STUDIO_FILES = (
+    'uzspace_ch2_new_tashkent_pack/02_sentinel2/s2_20230817_10m_6band.tif',
+    'uzspace_ch2_new_tashkent_pack/02_sentinel2/s2_20250816_10m_6band.tif',
+    'research_evidence/experiments/v3/candidate_generation/candidate_ids.tif',
+    'research_evidence/experiments/v3/spectral_intelligence/enriched_candidates.gpkg',
+    'research_evidence/experiments/v3/research_studio_v1/manifest.json',
+)
 
-def load():
+def load(handler):
     global MODULE
     if MODULE is None:
+        if handler.hosted:
+            for relative in STUDIO_FILES:
+                if not handler.ensure_file(relative).is_file():
+                    raise FileNotFoundError(f'Missing Studio asset: {relative}')
         path = Path(__file__).resolve().parents[1] / 'ml/v3/research_studio.py'
         spec = importlib.util.spec_from_file_location('starkstellar_studio', path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
+        mod.configure_cloud(handler.cloud)
         MODULE = mod
     return MODULE
 
@@ -63,7 +75,7 @@ def serve(handler, method):
     proxy=Adapter(handler)
     if p not in allowed: return proxy.send('Not found','text/plain',404)
     def work():
-        try: mod=load()
+        try: mod=load(handler)
         except Exception as exc:
             if p == PREFIX:
                 return proxy.send('<!doctype html><meta charset="utf-8"><h2>Research Studio unavailable</h2><p>'+html.escape(str(exc))+'</p><p>Check the local data and restart the dashboard.</p>','text/html; charset=utf-8',503)

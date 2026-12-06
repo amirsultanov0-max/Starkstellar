@@ -83,6 +83,14 @@ html.stellar-boot body {
 <link rel="stylesheet" href="./review.css?v=1796509544">
 <link rel="stylesheet" href="./inspection.css?v=1796509813">
 <link rel="stylesheet" href="./analysis.css?v=1796512473">
+
+
+<link rel="stylesheet" href="./analysis-motion.css">
+<link rel="stylesheet" href="./monitor-theme.css">
+<link rel="stylesheet" href="./transitions.css">
+  <link rel="stylesheet" href="./reports-enhancement/report.css">
+  <script defer src="./reports-enhancement/report.js"></script>
+<link rel="stylesheet" href="./reports-theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -141,14 +149,131 @@ html.stellar-boot body {
       <aside id="detailPanel" class="detail-panel" aria-label="Selected site evidence"><div class="detail-top"><span class="eyebrow">Inspection</span><button id="closeDetail" class="icon-button" aria-label="Close site details">×</button></div><div id="detailContent"></div></aside>
     </section>
     <section id="page-comparisons" class="page content-page" aria-labelledby="comparisonsTitle"><div class="page-heading"><div><h1 id="comparisonsTitle">Image comparisons</h1><p>Create a new run or return to a previous analysis.</p></div></div><div class="content-grid"><div class="content-card"><h2>New comparison</h2><p>Upload a compatible dated image pair and an area boundary. Processing begins after the files are checked.</p><form id="importForm" class="import-form"><div class="form-grid"><label>Before image · six-band GeoTIFF<input name="before" type="file" accept=".tif,.tiff" required></label><label>After image · six-band GeoTIFF<input name="after" type="file" accept=".tif,.tiff" required></label><label>Before date<input name="period_1" type="date" required></label><label>After date<input name="period_2" type="date" required></label></div><label>Area boundary · GeoPackage or GeoJSON<input name="boundary" type="file" accept=".gpkg,.geojson" required></label><details><summary>Scene classification masks (optional)</summary><div class="form-grid"><label>Before SCL<input name="scl_before" type="file" accept=".tif,.tiff"></label><label>After SCL<input name="scl_after" type="file" accept=".tif,.tiff"></label></div></details><p class="field-help">Band order: B02, B03, B04, B08, B11, B12. The first image must use a projected metre-based CRS and DN / 10000 reflectance. Without SCL masks, clouds and shadows are not automatically removed.</p><div class="form-actions"><span id="importStatus" role="status"></span><button type="submit" class="primary-button">Process image pair <span aria-hidden="true">→</span></button></div></form></div><aside><div class="content-card"><h2>Available runs</h2><div id="recentRuns" class="recent-runs"><p>Loading runs…</p></div></div><div class="hint-card"><h3>What happens next</h3><p>The service checks that the images and boundary overlap, aligns the second image, and creates a new review run. A run is a rule-based candidate list, not a trained model or verified construction inventory.</p></div></aside></div></section>
-    <section id="page-results" class="page content-page" aria-labelledby="resultsTitle"><div class="page-heading"><div><h1 id="resultsTitle">Results &amp; exports</h1><p id="resultsSubtitle">New Tashkent · exploratory rule-based analysis</p></div></div><div class="overview-metrics"><div class="metric-card"><strong id="resultCount">—</strong><b>Candidate sites</b><small>Post-filter physical changes</small></div><div class="metric-card"><strong id="resultArea">—</strong><b>Candidate area</b><small>Approximate, inside the area boundary</small></div><div class="metric-card"><strong id="resultDiagnostic">—</strong><b>Diagnostic points</b><small id="resultDiagnosticNote">Exploratory image-based check</small></div></div><div class="content-grid results-grid"><div class="content-card"><h2>Image-based diagnostic</h2><p id="validationNote">These 26 reference labels are image-derived, not field-verified. An earlier diagnostic was viewed before the crop filter was refined, so these results are exploratory.</p><div id="validationStats" class="diagnostic-list"></div><h3>Method provenance</h3><p><strong>Active detector: V0 mathematical baseline.</strong> The deployed engine uses spectral and spatial rules. V1 was independently trained on synthetic examples but failed real-image transfer testing. V2 is a custom 488,433-parameter Siamese U-Net whose architecture has passed engineering tests; real-data training is pending. No independently established construction detection accuracy is claimed.</p></div><div class="content-card"><h2>Download results</h2><p>These files contain the full post-filter candidate set for this run.</p><div class="download-list"><a id="queueDownload" href="../outputs/review_queue.csv" download><strong>Review queue</strong><small>CSV · all candidate sites</small><span>↓</span></a><a id="polygonsDownload" href="../outputs/candidate_sites.gpkg" download><strong>Candidate polygons</strong><small>GeoPackage · projected CRS</small><span>↓</span></a><a id="summaryDownload" href="../outputs/summary_metrics.csv" download><strong>Summary metrics</strong><small>CSV · count and area</small><span>↓</span></a><a id="validationDownload" href="../outputs/validation_results.csv" download><strong>Diagnostic points</strong><small>CSV · 26 image-based references</small><span>↓</span></a><a id="annotationDownload" href="/api/annotations?run=pilot" download="team_visual_annotations.json"><strong>Team visual annotations</strong><small>JSON · saved locally by reviewers</small><span>↓</span></a></div></div></div><div class="limitation"><h3>How to read this result</h3><p>Physical change is not proof of construction or legal status. Crop turnover can create false alerts, and filtering can miss real changes. Every detector alert remains <code>requires_review</code>; team visual annotations are separate and do not establish permit status.</p></div></section>
+    <section id="page-results" class="page content-page" aria-labelledby="resultsTitle"><div class="page-heading"><div><h1 id="resultsTitle">Results &amp; exports</h1><p id="resultsSubtitle">New Tashkent · exploratory rule-based analysis</p></div></div><div class="overview-metrics"><div class="metric-card"><strong id="resultCount">—</strong><b>Candidate sites</b><small>Post-filter physical changes</small></div><div class="metric-card"><strong id="resultArea">—</strong><b>Candidate area</b><small>Approximate, inside the area boundary</small></div><div class="metric-card"><strong id="resultDiagnostic">—</strong><b>Diagnostic points</b><small id="resultDiagnosticNote">Exploratory image-based check</small></div></div><div class="content-grid results-grid"><div class="content-card"><h2>Image-based diagnostic</h2><p id="validationNote">These 26 reference labels are image-derived, not field-verified. An earlier diagnostic was viewed before the crop filter was refined, so these results are exploratory.</p><div id="validationStats" class="diagnostic-list"></div><h3>Method provenance</h3><p>The archived research report below documents the V0 baseline, V2.4 neural training and V3.5 local classification.</p></div><div class="content-card"><h2>Download results</h2><p>These files contain the full post-filter candidate set for this run.</p><div class="download-list"><a id="queueDownload" href="../outputs/review_queue.csv" download><strong>Review queue</strong><small>CSV · all candidate sites</small><span>↓</span></a><a id="polygonsDownload" href="../outputs/candidate_sites.gpkg" download><strong>Candidate polygons</strong><small>GeoPackage · projected CRS</small><span>↓</span></a><a id="summaryDownload" href="../outputs/summary_metrics.csv" download><strong>Summary metrics</strong><small>CSV · count and area</small><span>↓</span></a><a id="validationDownload" href="../outputs/validation_results.csv" download><strong>Diagnostic points</strong><small>CSV · 26 image-based references</small><span>↓</span></a><a id="annotationDownload" href="/api/annotations?run=pilot" download="team_visual_annotations.json"><strong>Team visual annotations</strong><small>JSON · saved locally by reviewers</small><span>↓</span></a></div></div></div><div class="limitation"><h3>How to read this result</h3><p>Physical change is not proof of construction or legal status. Crop turnover can create false alerts, and filtering can miss real changes. Every detector alert remains <code>requires_review</code>; team visual annotations are separate and do not establish permit status.</p></div>
+<div id="starkstellar-research-report" class="sr-report" aria-labelledby="sr-title">
+  <header class="sr-header">
+    <h2 id="sr-title">New Tashkent research report</h2>
+    <p>Archived pilot experiments on imagery from 17 August 2023 and 16 August 2025. The results and exports above follow the selected run.</p>
+    <nav aria-label="Research report sections">
+      <button type="button" data-report-target="sr-results">Findings</button><button type="button" data-report-target="sr-method">Method</button><button type="button" data-report-target="sr-training">Training</button><button type="button" data-report-target="sr-evidence">Evidence</button><button type="button" data-report-target="sr-limits">Limitations</button>
+    </nav>
+  </header>
+
+  <section class="sr-panel" aria-labelledby="sr-results">
+    <h3 id="sr-results" tabindex="-1">What the pilot found</h3>
+    <div class="sr-grid">
+      <article><strong>5,188</strong><h4>V0 candidate polygons</h4><p>7,491.38 ha of flagged change across a 526.86 km² valid footprint. The 26 image-based diagnostic labels include five supported detections, one false positive, five misses, nine correctly unchanged points and six uncertain cases.</p></article>
+      <article><strong>54.66%</strong><h4>V2.4 pixel-level F1</h4><p>Best validation epoch (14 of 21) for binary change segmentation across Beirut, Nantes and Pisa. The official OSCD test split was unused.</p></article>
+      <article><strong>9,197</strong><h4>V3.5 classified candidates</h4><p>501 potential construction, 954 agricultural change, 14 conflicting evidence and 7,728 unresolved. Counts reflect model assignments for review.</p></article>
+    </div>
+    <h4>V3.5 candidate classification</h4>
+    <p>Three geographically grouped folds on 40 usable, AI-assisted visual labels. Metrics pool out-of-fold predictions. F1 is the harmonic mean of precision and recall.</p>
+    <div class="sr-table" tabindex="0" role="region" aria-label="V3.5 cross-validation results">
+      <table><caption>V3.5 exploratory grouped cross-validation</caption><thead><tr><th scope="col">Task / model</th><th scope="col">F1</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">TP / FP / FN / TN</th></tr></thead>
+      <tbody><tr><th scope="row">Construction / Gradient Boosting</th><td><b>86.67%</b></td><td>86.67%</td><td>86.67%</td><td>13 / 2 / 2 / 23</td></tr>
+      <tr><th scope="row">Agriculture / Logistic Regression</th><td><b>85.71%</b></td><td>78.26%</td><td>94.74%</td><td>18 / 5 / 1 / 16</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="sr-panel" aria-labelledby="sr-method">
+    <h3 id="sr-method" tabindex="-1">From satellite pixels to review candidates</h3>
+    <ol class="sr-flow" aria-label="Pilot processing stages">
+      <li><b>Align and mask</b><span>Sentinel-2 dates on a common grid</span></li>
+      <li><b>Detect change</b><span>V0 spectral rules and V2.4 neural scores</span></li>
+      <li><b>Merge candidates</b><span>Union of masks, polygonization and features</span></li>
+      <li><b>Classify and review</b><span>V3.5 task scores and human review</span></li>
+    </ol>
+    <p>The Uzspace challenge pack supplied Sentinel-2 L2A surface reflectance. B02, B03, B04, B08, B11 and B12 were aligned on a 10 m grid in EPSG:32642. The SWIR bands B11 and B12 have 20 m native resolution. Scene classification masks restrict the comparison to valid observations at both dates within the pilot boundary.</p>
+    <div class="sr-equations">
+      <p><b>Vegetation index</b><br><code>NDVI = (B08 − B04) / (B08 + B04)</code></p>
+      <p><b>Built-up index</b><br><code>NDBI = (B11 − B08) / (B11 + B08)</code></p>
+    </div>
+    <p>V0 thresholds changes in brightness and spectral indices, groups eight-connected pixels, applies a 1,000 m² minimum area and filters low-texture regions with high prior vegetation cover. In the neural branch, shared encoders process both dates. The decoder uses absolute feature differences to produce a pixel-level change score.</p>
+    <p>V3.0 combines the detector masks. Their pixel overlap (intersection over union) was 18.21% in New Tashkent. V3.1 extracts 106 additional numerical features. V3.5 uses nine inputs spanning polygon area, vegetation and built-up indices, bare soil, visible texture, neural scores and detector agreement.</p>
+    <p class="sr-links"><a href="https://hackathon.uzspace.uz/">Uzspace Hackathon</a><a href="https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2">Copernicus Sentinel-2</a><a href="https://rcdaudt.github.io/oscd/">OSCD dataset and paper</a></p>
+  </section>
+
+  <section class="sr-panel" aria-labelledby="sr-training">
+    <h3 id="sr-training" tabindex="-1">Training and model evolution</h3>
+    <p>The 488,433-parameter Siamese U-Net started from random weights in PyTorch on Apple Silicon (MPS). V2.4 used six bands per date, 128 × 128 patches, AdamW, weighted binary cross-entropy plus Dice loss and mean merging of overlapping validation predictions. The OSCD split held out three locations from the 11 training locations.</p>
+    <div class="sr-training">
+      <div>
+        <h4>Best OSCD validation F1 by run</h4>
+        <div class="sr-bars">
+          <div><span>V2.0</span><meter min="0" max="100" value="50.95" aria-label="V2.0 validation F1"></meter><b>50.95%</b></div>
+          <div><span>V2.2</span><meter min="0" max="100" value="46.91" aria-label="V2.2 validation F1"></meter><b>46.91%</b></div>
+          <div><span>V2.3</span><meter min="0" max="100" value="49.19" aria-label="V2.3 validation F1"></meter><b>49.19%</b></div>
+          <div><span>V2.4</span><meter min="0" max="100" value="54.66" aria-label="V2.4 validation F1"></meter><b>54.66%</b></div>
+        </div>
+        <p>Runs tested changes to the loss, network and inference setup. Validation informed model selection.</p>
+      </div>
+      <ol class="sr-history">
+        <li><b>V0–V1</b> The spectral baseline flagged candidate changes. The synthetic neural prototype scored near 100% on its synthetic holdout and failed real-image transfer.</li>
+        <li><b>V2.0–V2.4</b> Real OSCD training established pixel-level validation results. V2.4 produced the highest recorded F1 in this series.</li>
+        <li><b>V3.0–V3.3</b> Detector fusion and feature extraction supported local classification. The first classifier study used 29 usable examples from 60 labels.</li>
+        <li><b>V3.4–V3.5</b> Active-learning review expanded the annotation pool. Forty of 77 annotations were usable, including 15 construction and 19 agriculture positives. Gradient Boosting, Random Forest and Logistic Regression were evaluated.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sr-panel" aria-labelledby="sr-evidence">
+    <h3 id="sr-evidence" tabindex="-1">Evidence from the pilot</h3>
+    <div class="sr-gallery">
+      <figure><a href="./reports-enhancement/evidence/v35-map.webp"><img src="./reports-enhancement/evidence/v35-map.webp" alt="Six-panel V3.5 New Tashkent classification map with before and after imagery and class overlays" loading="lazy"></a><figcaption>V3.5 classifier output on the pilot image pair.</figcaption></figure>
+      <figure><a href="./reports-enhancement/evidence/engine-comparison.webp"><img src="./reports-enhancement/evidence/engine-comparison.webp" alt="Spatial comparison of mathematical detections, neural detections and their overlap" loading="lazy"></a><figcaption>V0 and V2.4 detector agreement on New Tashkent imagery.</figcaption></figure>
+      <figure><a href="./reports-enhancement/evidence/studio-detail.webp"><img src="./reports-enhancement/evidence/studio-detail.webp" alt="Paired Research Studio images with a candidate boundary drawn over both dates" loading="lazy"></a><figcaption>Research Studio example used for visual review.</figcaption></figure>
+      <figure><a href="./reports-enhancement/evidence/v35-metrics.webp"><img src="./reports-enhancement/evidence/v35-metrics.webp" alt="V3.5 screenshot showing construction and agriculture exploratory evaluation metrics" loading="lazy"></a><figcaption>V3.5 evaluation screenshot. The table above gives the underlying counts.</figcaption></figure>
+    </div>
+    <p class="sr-links"><a href="./reports-enhancement/evidence/v0-summary.csv" download>V0 diagnostic summary</a><a href="./reports-enhancement/evidence/v24-epochs.csv" download>V2.4 epoch metrics</a><a href="./reports-enhancement/evidence/v35-folds.csv" download>V3.5 fold metrics</a><a href="./reports-enhancement/evidence/v35-training.json" download>V3.5 training summary</a><a href="./reports-enhancement/evidence/v35-inference.json" download>V3.5 inference summary</a></p>
+  </section>
+
+  <section class="sr-panel sr-limits" aria-labelledby="sr-limits">
+    <h3 id="sr-limits" tabindex="-1">What still needs validation</h3>
+    <ul>
+      <li>V0 diagnostic labels were image-derived and an earlier diagnostic informed development. Crop turnover and bare soil can trigger alerts. Masking, image resolution and minimum-area filtering can hide small or subtle changes.</li>
+      <li>OSCD measures pixel-level urban change on different locations. Local V3.5 F1 measures classification of selected polygons against a small set of AI-assisted visual labels, with no independent local or field test. Model selection used the same cross-validation framework.</li>
+      <li>V3.5 scores are uncalibrated. The 0.75 high and 0.35 low decision thresholds are experimental. All candidate assignments require review. Permit and legal status require separate authoritative records.</li>
+      <li>Generative AI assisted development, documentation and visual annotation. The team ran the training and inference locally. Exact hackathon package redistribution terms remain unconfirmed.</li>
+    </ul>
+  </section>
+</div>
+</section>
 <section id="page-studio" class="page studio-page" aria-label="Research Studio">
   <div id="researchStudioHost"></div>
 </section>
   </main>
   <nav class="mobile-nav" aria-label="Mobile navigation"><button data-page="overview">Home</button><button data-page="review">Monitor</button><button data-page="comparisons">Analysis</button><button data-page="results">Reports</button><button data-page="studio">Research</button></nav>
   <script src="./research-studio.js" defer></script>
-  <script src="./app.js?v=20261206034016" defer></script>
+  <template id="pilotComparisonTemplate">
+    <div class="page-heading">
+      <div>
+        <h1 id="comparisonsTitle">New Tashkent comparison</h1>
+        <p>Compare the Sentinel-2 pilot imagery and open the map to inspect flagged sites.</p>
+      </div>
+    </div>
+    <div class="pilot-analysis">
+      <figure class="pilot-pair">
+        <figcaption>
+          <span>Before <time datetime="2023-08-17">17 August 2023</time></span>
+          <span>After <time datetime="2025-08-16">16 August 2025</time></span>
+        </figcaption>
+        <div class="pilot-pair-images" id="pilotComparisonImages">
+          <img src="../outputs/after.png" width="2359" height="2234" alt="New Tashkent satellite imagery from August 2025" loading="lazy">
+          <img src="../outputs/before.png" width="2359" height="2234" alt="New Tashkent satellite imagery from August 2023" loading="lazy">
+        </div>
+        <label for="pilotComparisonSwipe">Adjust the split between the two dates</label>
+        <input id="pilotComparisonSwipe" type="range" min="0" max="100" value="50">
+      </figure>
+      <aside class="content-card pilot-analysis-actions">
+        <h2>Inspect the pilot</h2>
+        <p>Open the candidate map to zoom in on changes and see why individual sites were flagged.</p>
+        <a class="pilot-action" href="#review">Open candidate map →</a>
+        <a href="#results">View results and downloads</a>
+        <p>Processing new imagery requires the local Starkstellar workspace.</p>
+      </aside>
+    </div>
+  </template>
+  <script src="./app.js?v=20261206115000" defer></script>
   <script src="./orbital.js" defer></script>
   <script src="./motion.js?v=1796511622" defer></script>
 
@@ -309,5 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 \n<script src="./analysis.js?v=1796512473"></script>
+<script src="./transitions.js"></script>
+<script src="./video-continuity.js"></script>
 </body>
 </html>

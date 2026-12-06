@@ -5,6 +5,8 @@
     'use strict';
 
     function mountAnalysis() {
+        if (document.documentElement.dataset.deployment === 'static-pilot') return;
+
         const page = document.getElementById(
             'page-comparisons'
         );

@@ -4,7 +4,10 @@ const state = {sites:[], outlines:[], byId:new Map(), selected:null, visible:100
   before:new Image(), after:new Image(), width:2359,height:2234, scale:1, offsetX:0,offsetY:0, fitDone:false, compare:.5,
   dragging:false, dragX:0,dragY:0, moved:false};
 /* STARKSTELLAR_V40 */
-const intelligenceMode = !new URLSearchParams(location.search).get('run') && new URLSearchParams(location.search).get('engine') !== 'v0';
+const staticPilot = document.documentElement.dataset.deployment === 'static-pilot';
+const query = new URLSearchParams(location.search);
+const activeRun = staticPilot ? null : query.get('run');
+const intelligenceMode = !activeRun && query.get('engine') !== 'v0';
 const categories = {
  construction_candidate:['Construction','#ef695c'],
  agricultural_change:['Agriculture','#49c887'],
@@ -445,7 +448,8 @@ function detail(site){
     <details class="review-notes"><summary>Record a team visual observation</summary><form id="annotationForm"><label>Visual label<select name="label" required><option value="">Choose a label</option><option value="possible_construction">Possible construction</option><option value="agricultural_change">Agricultural change</option><option value="uncertain">Uncertain</option></select></label><label>Image-based note<textarea name="note" maxlength="2000" placeholder="Describe what you can see in the two images"></textarea></label><button class="primary-button" type="submit">Save observation</button><p id="annotationStatus" role="status"></p></form><small>This is a visual observation, not field verification or a training result.</small></details>`;
   if(outline){crop(state.before,'cropBefore',outline.x,outline.y);crop(state.after,'cropAfter',outline.x,outline.y);}
   document.querySelector('.detail-panel').classList.add('open');
-  if(intelligenceMode){document.querySelector('.review-notes').innerHTML='<summary>Inspection records</summary><p>Operational recording is not yet enabled for V3.5. Research Studio remains separate.</p>';}
+  if(staticPilot){document.querySelector('.review-notes').remove();}
+  else if(intelligenceMode){document.querySelector('.review-notes').innerHTML='<summary>Inspection records</summary><p>Operational recording is not yet enabled for V3.5. Research Studio remains separate.</p>';}
   else{$('annotationForm').onsubmit=saveAnnotation;loadAnnotation(site.site_id);}
 }
 function select(id, move=true){
@@ -479,14 +483,14 @@ function zoom(factor,px=canvas.clientWidth/2,py=canvas.clientHeight/2){
   const x=(px-state.offsetX)/state.scale,y=(py-state.offsetY)/state.scale;
   state.scale=Math.max(.08,Math.min(8,state.scale*factor));state.offsetX=px-x*state.scale;state.offsetY=py-y*state.scale;render();
 }
-const runId=new URLSearchParams(location.search).get('run')||'pilot';
+const runId=activeRun||'pilot';
 const dateText=d=>{const [y,m,day]=d.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date(y,m-1,day));};
 function navigate(page){
   if (typeof window.stellarBeforeNavigation === 'function') {
     window.stellarBeforeNavigation(page);
   }
 
-  if(page==='studio')window.mountResearchStudio();
+  if(page==='studio' && !staticPilot)window.mountResearchStudio();
   if(!['overview','review','comparisons','results','studio'].includes(page))page='overview';
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));
   document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
@@ -523,7 +527,7 @@ async function saveAnnotation(event){
       run:runId,site_id:state.selected,label:form.elements.label.value,note:form.elements.note.value
     })});
     const item=await res.json();if(!res.ok)throw Error(item.error||'Could not save');
-    $('annotationStatus').textContent='Saved visual observation locally.';
+    $('annotationStatus').textContent='Saved visual observation.';
   }catch(error){$('annotationStatus').textContent=error.message;}
   button.disabled=false;
 }
@@ -544,11 +548,32 @@ function preview(){
 }
 async function recentRuns(){
   try{
-    const response=await fetch('/api/runs');const data=await response.json();
+    const data=await fetch('/api/runs').then(response=>response.json());
     const runs=[{id:'pilot',period_1:'2023-08-17',period_2:'2025-08-16'},...(data.runs||[])];
     $('recentRuns').innerHTML=runs.map(r=>`<a href="?run=${r.id==='pilot'?'':escapeHtml(r.id)}#review"><strong>${r.id==='pilot'?'New Tashkent pilot':'Comparison '+escapeHtml(r.id)}</strong><small>${dateText(r.period_1)} → ${dateText(r.period_2)}</small><span>→</span></a>`).join('');
   }catch(error){$('recentRuns').textContent='Run history is unavailable.';}
 }
+
+function prepareStaticPilot(){
+  $('page-comparisons').replaceChildren($('pilotComparisonTemplate').content.cloneNode(true));
+  const swipe = $('pilotComparisonSwipe');
+  swipe.addEventListener('input', () => {
+    $('pilotComparisonImages').style.setProperty('--split', `${swipe.value}%`);
+  });
+
+  $('annotationDownload').hidden = true;
+  const report = $('starkstellar-research-report');
+  const reportLink = document.createElement('a');
+  reportLink.className = 'pilot-action';
+  reportLink.href = '#studio';
+  reportLink.textContent = 'Explore methods and research evidence →';
+  report.before(reportLink);
+  $('researchStudioHost').append(report);
+  $('sr-title').textContent = 'New Tashkent research';
+  report.querySelector('.sr-header > p').textContent =
+    'Pilot experiments on satellite imagery from 17 August 2023 and 16 August 2025. Team labeling runs in the local Starkstellar workspace.';
+}
+
 function bind(){
   const on = (id, event, callback) => {
     const element = $(id);
@@ -703,10 +728,11 @@ async function main(){
   try {
 
     bind();
+    if(staticPilot) prepareStaticPilot();
+    else recentRuns();
     navigate(location.hash.slice(1) || 'overview');
-    recentRuns();
 
-    const run = new URLSearchParams(location.search).get('run');
+    const run = activeRun;
 
     if(run && !/^[a-f0-9]{12}$/.test(run)){
       throw new Error('Invalid run identifier');
@@ -867,8 +893,10 @@ async function main(){
       if($(id)) $(id).href = base + file;
     });
 
-    $('annotationDownload').href =
-      '/api/annotations?run=' + encodeURIComponent(runId);
+    if(!staticPilot){
+      $('annotationDownload').href =
+        '/api/annotations?run=' + encodeURIComponent(runId);
+    }
 
     $('featuredSites').innerHTML = queue.slice(0, 5).map(s =>
       `<button class="site-row" data-featured="${escapeHtml(s.site_id)}">

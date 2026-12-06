@@ -1,0 +1,82 @@
+
+/* STARKSTELLAR — Mission Control */
+
+body:has(#page-review.active) {
+    background: #0b1119 !important;
+}
+
+/* Unified cinematic navigation */
+
+body:has(#page-review.active) .topbar {
+    background: #0b1119 !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
+body:has(#page-review.active) .topbar .brand,
+body:has(#page-review.active) .topbar .brand *,
+body:has(#page-review.active) .topbar strong {
+    color: #f3f5f7 !important;
+}
+
+body:has(#page-review.active) .topbar small {
+    color: #929da7 !important;
+}
+
+body:has(#page-review.active) .primary-nav button {
+    position: relative;
+    background: transparent !important;
+    color: rgba(255,255,255,.62) !important;
+    border: none !important;
+    transition: color .25s ease;
+}
+
+body:has(#page-review.active) .primary-nav button:hover,
+body:has(#page-review.active) .primary-nav button.active {
+    color: #fff !important;
+}
+
+body:has(#page-review.active) .primary-nav button.active::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: #fff;
+}
+
+/* Model status */
+
+body:has(#page-review.active) .topbar > :last-child:not(nav) {
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    color: #c3d1cb !important;
+}
+
+/* Mission-control workspace */
+
+#page-review.active {
+    background: #0b1119 !important;
+}
+
+/* Subtle interactive transitions */
+
+#page-review button,
+#page-review select,
+#page-review input {
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-review button,
+    #page-review select,
+    #page-review input {
+        transition: none;
+    }
+}
+
