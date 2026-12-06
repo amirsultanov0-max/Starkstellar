@@ -8,6 +8,7 @@ import secrets
 import subprocess
 import sys
 import threading
+import time
 import re
 from datetime import datetime, timezone
 from email.parser import BytesParser
@@ -19,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
 RUN_STATUS = {}
 RUN_LOCK = threading.Lock()
+UPLOAD_LOCK = threading.Lock()
+LAST_UPLOAD = 0
+UPLOAD_COOLDOWN = 60
 ANNOTATIONS = ROOT / "annotations"
 ANNOTATION_LOCK = threading.Lock()
 MAX_UPLOAD = 350 * 1024 * 1024
@@ -345,6 +349,26 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.json_response(400,{"error":str(exc)})
         if self.path != "/api/import":
             return self.json_response(404,{"error":"Unknown endpoint"})
+
+        global LAST_UPLOAD
+
+        if not UPLOAD_LOCK.acquire(blocking=False):
+            return self.json_response(429, {"error": "Another upload is in progress."})
+
+        try:
+            with RUN_LOCK:
+                if any(v.get("state") == "processing" for v in RUN_STATUS.values()):
+                    return self.json_response(429, {"error": "An analysis is already running."})
+
+            if time.monotonic() - LAST_UPLOAD < UPLOAD_COOLDOWN:
+                return self.json_response(429, {"error": "Please retry in one minute."})
+
+            LAST_UPLOAD = time.monotonic()
+            return self.handle_import()
+        finally:
+            UPLOAD_LOCK.release()
+
+    def handle_import(self):
         try:
             length=int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= MAX_UPLOAD:

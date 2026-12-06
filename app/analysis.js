@@ -390,6 +390,9 @@
         status.classList.add('analysis-process-status');
 
         action.append(engine, submit);
+        const notice = document.createElement('small');
+        notice.textContent = 'Public demonstration: submit only non-confidential imagery. Analysis results may be publicly accessible.';
+        action.append(notice);
 
         // Move existing elements rather than creating
         // replacement backend fields or event handlers.

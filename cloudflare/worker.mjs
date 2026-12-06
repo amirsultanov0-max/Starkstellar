@@ -57,7 +57,11 @@ export default {
         env.STARKSTELLAR_ORIGIN !== origin) {
       return new Response('Starkstellar preview is being configured.', { status: 503, headers });
     }
-    if (!['GET', 'HEAD'].includes(request.method)) {
+    const publicImport =
+      request.method === 'POST' &&
+      new URL(request.url).pathname === '/api/import';
+
+    if (!['GET', 'HEAD'].includes(request.method) && !publicImport) {
       return new Response('Public preview is read-only.', { status: 403, headers });
     }
 
