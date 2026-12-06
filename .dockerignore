@@ -12,3 +12,12 @@
 !ml/
 !ml/v3/
 !ml/v3/research_studio.py
+
+!app/assets/
+!app/assets/cinematic/
+!app/assets/cinematic/**
+!app/intelligence-data/
+!app/intelligence-data/v35/
+!app/intelligence-data/v35/**
+!app/reports-enhancement/evidence/
+!app/reports-enhancement/evidence/**

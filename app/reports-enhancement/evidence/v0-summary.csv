@@ -1,0 +1,9 @@
+metric,value,unit,notes
+candidate_change_sites_count,5188,count,All post-MMU sites within pilot AOI
+candidate_change_total_area_m2,74913800.0,m2,Polygon geometry in EPSG:32642
+candidate_change_total_area_ha,7491.38,ha,Area in m2 / 10000
+diag_supported_detections,5,count,Exploratory 26-point image-derived reference; not independent after baseline inspection
+diag_false_positives,1,count,Exploratory 26-point image-derived reference; not independent after baseline inspection
+diag_missed_changes,5,count,Exploratory 26-point image-derived reference; not independent after baseline inspection
+diag_correctly_unchanged,9,count,Exploratory 26-point image-derived reference; not independent after baseline inspection
+diag_uncertain_cases,6,count,Exploratory 26-point image-derived reference; not independent after baseline inspection
