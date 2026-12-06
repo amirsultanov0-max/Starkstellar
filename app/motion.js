@@ -13,14 +13,14 @@
     const video = document.createElement('video');
 
     video.className = 'stellar-earth-video';
-    video.src = './assets/cinematic/earth-optimized.mp4';
+    video.src = './assets/cinematic/earth-light.mp4';
     video.poster = "./assets/cinematic/earth-borderless-poster.jpg";
     video.muted = true;
     video.defaultMuted = true;
     video.autoplay = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = 'auto';
+    video.preload = 'none';
 
     video.setAttribute('muted','');
     video.setAttribute('playsinline','');
