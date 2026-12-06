@@ -740,6 +740,9 @@ async function main(){
 
     const base = intelligenceMode ? './intelligence-data/v35/' : run ? '../runs/' + run + '/outputs/' : '../outputs/';
 
+    state.before.src = base + 'before.png';
+    state.after.src = base + 'after.png';
+
     async function load(name, type){
       const response = await fetch(base + name);
       if(!response.ok){
@@ -926,8 +929,6 @@ async function main(){
     await configureV40(base);
     list();
 
-    state.before.src = base + 'before.png';
-    state.after.src = base + 'after.png';
 
     await Promise.all([
       state.before.decode(),

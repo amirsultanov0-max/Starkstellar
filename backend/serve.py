@@ -134,7 +134,60 @@ class Handler(SimpleHTTPRequestHandler):
         except (CloudError, OSError):
             self.send_error(503, "Could not load project file")
             return None
+        self._remaining = None
+
+        if path.is_file() and path.suffix.lower() == ".mp4":
+            size = path.stat().st_size
+            requested = self.headers.get("Range")
+
+            if requested:
+                match = re.fullmatch(r"bytes=(\d*)-(\d*)", requested)
+                if not match or not any(match.groups()):
+                    self.send_error(416)
+                    return None
+
+                first, last = match.groups()
+
+                if first:
+                    start = int(first)
+                    end = min(int(last), size - 1) if last else size - 1
+                else:
+                    start = max(0, size - int(last))
+                    end = size - 1
+
+                if start >= size or start > end:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return None
+
+                f = path.open("rb")
+                f.seek(start)
+                self._remaining = end - start + 1
+
+                self.send_response(206)
+                self.send_header("Content-Type", "video/mp4")
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                self.send_header("Content-Length", str(self._remaining))
+                self.end_headers()
+                return f
+
         return super().send_head()
+
+    def copyfile(self, source, outputfile):
+        remaining = getattr(self, "_remaining", None)
+        if remaining is None:
+            return super().copyfile(source, outputfile)
+
+        while remaining > 0:
+            chunk = source.read(min(65536, remaining))
+            if not chunk:
+                break
+            outputfile.write(chunk)
+            remaining -= len(chunk)
+
 
     def do_GET(self):
         try:
