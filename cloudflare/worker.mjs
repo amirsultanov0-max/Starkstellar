@@ -71,7 +71,7 @@ export default {
     try {
       const upstream = await env.STARKSTELLAR.getByName('preview').fetch(request);
       const response = new Response(upstream.body, upstream);
-      response.headers.set('Cache-Control', 'private, no-store');
+      response.headers.set('Cache-Control', response.status === 200 && /^\/app\/[^/]+\.(css|js)$/.test(new URL(request.url).pathname) ? 'public, max-age=3600' : 'private, no-store');
       return response;
     } catch {
       return new Response('Starkstellar is starting or unavailable. Try again shortly.', { status: 503, headers });
