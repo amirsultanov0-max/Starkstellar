@@ -934,6 +934,8 @@ async function main(){
       state.after.decode()
     ]);
 
+    render();
+    requestAnimationFrame(render);
     preview();
 
     if(location.hash === '#review'){
