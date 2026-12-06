@@ -2,15 +2,6 @@ import { DurableObject } from 'cloudflare:workers';
 
 const PORT = 8765;
 const IDLE_TIMEOUT_MS = 16 * 60_000;
-const encoder = new TextEncoder();
-
-async function equalCredentials(supplied, expected) {
-  const [actual, wanted] = await Promise.all([supplied, expected].map(async value => (
-    new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(value)))
-  )));
-  return actual.reduce((difference, byte, index) => difference | (byte ^ wanted[index]), 0) === 0;
-}
-
 export class StarkstellarContainer extends DurableObject {
   starting;
 
@@ -62,15 +53,14 @@ export default {
   async fetch(request, env) {
     const origin = new URL(request.url).origin;
     const headers = { 'Cache-Control': 'no-store' };
-    if (!env.STARKSTELLAR_PREVIEW_PASSWORD || !env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY ||
+    if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY ||
         env.STARKSTELLAR_ORIGIN !== origin) {
       return new Response('Starkstellar preview is being configured.', { status: 503, headers });
     }
-    const expected = `Basic ${btoa(`starkstellar:${env.STARKSTELLAR_PREVIEW_PASSWORD}`)}`;
-    if (!await equalCredentials(request.headers.get('Authorization') ?? '', expected)) {
-      headers['WWW-Authenticate'] = 'Basic realm="Starkstellar preview"';
-      return new Response('Preview sign-in required.', { status: 401, headers });
+    if (!['GET', 'HEAD'].includes(request.method)) {
+      return new Response('Public preview is read-only.', { status: 403, headers });
     }
+
     if (request.method === 'POST' && request.headers.get('Origin') !== origin) {
       return new Response('Submit changes from the Starkstellar dashboard.', { status: 403, headers });
     }
