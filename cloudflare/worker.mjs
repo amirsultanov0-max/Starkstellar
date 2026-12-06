@@ -74,7 +74,9 @@ export default {
       const pathname = new URL(request.url).pathname;
       const cacheable =
         /^\/app\/[^/]+\.(css|js)$/.test(pathname) ||
-        pathname.startsWith('/app/assets/cinematic/');
+        pathname.startsWith('/app/assets/cinematic/') ||
+        pathname.startsWith('/app/intelligence-data/v35/') ||
+        pathname.startsWith('/app/reports-enhancement/evidence/');
 
       response.headers.set(
         'Cache-Control',

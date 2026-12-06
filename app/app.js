@@ -680,7 +680,10 @@ async function importImages(event){
   submit.disabled=true;$('importStatus').textContent='Uploading and checking the image pair…';
   try{
     const response=await fetch('/api/import',{method:'POST',body:data});
-    const job=await response.json();if(!response.ok)throw new Error(job.error||'Upload failed');
+    const job = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(job.error || `Upload unavailable (HTTP ${response.status})`);
+    }
     $('importStatus').textContent='Processing imagery. This may take a few minutes…';
     for(let attempt=0;attempt<900;attempt++){
       await new Promise(resolve=>setTimeout(resolve,1000));
