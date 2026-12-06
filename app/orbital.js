@@ -1,4 +1,4 @@
-(()=>{
+(async()=>{
   const get=id=>document.getElementById(id);
   const custom=new URLSearchParams(location.search).get('run');
   const landing=get('orbitalLanding');
@@ -6,7 +6,15 @@
   if(custom && custom!=='pilot'){landing.hidden=true;get('orbitalPilotAnchor').hidden=true;return;}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scroll=id=>get(id)?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
-  get('orbitalExplore').onclick=()=>scroll('orbitalPilotAnchor');
+
+  get('orbitalExplore').onclick=()=>{
+    const button=document.querySelector(
+      '.primary-nav [data-page="review"]'
+    );
+    if(button)button.click();
+    window.scrollTo(0,0);
+  };
+
   get('orbitalMethod').onclick=()=>{const button=document.querySelector('.primary-nav [data-page="results"]');if(button)button.click();else location.hash='results';window.scrollTo(0,0);};
   const swipe=get('orbitalSwipe'), comparison=get('orbitalComparison');
   function update(){comparison.style.setProperty('--split',swipe.value+'%');}
@@ -20,12 +28,33 @@
   if(reduced || (location.hash && location.hash!=='#overview'))return;
   try{if(sessionStorage.getItem('starkstellar-orbital-v1'))return;sessionStorage.setItem('starkstellar-orbital-v1','1');}catch(e){}
   const target=document.querySelector('.brand strong');if(!target || typeof target.animate!=='function')return;
-  const splash=document.createElement('div');splash.id='orbital-splash';splash.setAttribute('role','region');splash.setAttribute('aria-label','Starkstellar opening animation');
-  splash.innerHTML=`<div id="orbital-space"><svg viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="orbital-metal" cx="35%" cy="25%"><stop stop-color="#aebdc6"/><stop offset=".55" stop-color="#43545f"/><stop offset="1" stop-color="#101a22"/></radialGradient><linearGradient id="orbital-side"><stop stop-color="#202d36"/><stop offset=".52" stop-color="#85949f"/><stop offset="1" stop-color="#1b252f"/></linearGradient><pattern id="orbital-solar" width="18" height="12" patternUnits="userSpaceOnUse"><rect width="18" height="12" fill="#172c3e" stroke="#6b8191" stroke-width=".6"/></pattern></defs><g id="orbital-stars"/><g id="orbital-flight"><g transform="translate(500 315) rotate(23)"><path d="M-135-22L-440-58L-440-5L-135 22Z M135-12L440 18L440 70L135 36Z" fill="url(#orbital-solar)" stroke="#99acb5" stroke-width="2"/><ellipse cx="32" cy="-14" rx="154" ry="145" fill="url(#orbital-side)" stroke="#a2aeb4"/><g id="orbital-ribs"/><circle r="143" fill="url(#orbital-metal)" stroke="#a9b7c0" stroke-width="2"/><circle r="124" fill="none" stroke="#15232c" stroke-width="12"/><circle r="106" fill="none" stroke="#788b95" stroke-width="2"/><circle r="84" fill="#263640" stroke="#84949e" stroke-width="4"/><circle r="65" fill="url(#orbital-metal)" stroke="#1e2a32" stroke-width="6"/><g id="orbital-panels"/><circle r="35" fill="#17242d" stroke="#788b96" stroke-width="3"/><circle r="20" fill="#354a56"/><circle r="9" fill="#0b151c" stroke="#607b89"/></g></g></svg></div><div id="orbital-name">STARKSTELLAR</div><div id="orbital-sub">EARTH OBSERVATION &amp; INTELLIGENCE</div><button id="orbital-skip" type="button">Skip intro ↗</button>`;
+
+  /* STELLAR_DECODE_SYNC */
+  const spacecraftAsset = new Image();
+  spacecraftAsset.src =
+    './assets/cinematic/spacecraft-4k.jpg';
+
+  try {
+    await Promise.race([
+      spacecraftAsset.decode(),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(
+          new Error('Image loading timeout')
+        ), 1800)
+      )
+    ]);
+  } catch(error) {
+    console.warn('Intro skipped:', error);
+    return;
+  }
+
+  if(location.hash &&
+     location.hash !== '#overview') return;
+
+  const splash=document.createElement('div');
+splash.id='orbital-splash';splash.setAttribute('role','region');splash.setAttribute('aria-label','Starkstellar opening animation');
+  splash.innerHTML=`<div id="orbital-space"><div class="stellar-spacecraft-scene" aria-hidden="true"></div></div><div id="orbital-name">STARKSTELLAR</div><div id="orbital-sub">EARTH OBSERVATION &amp; INTELLIGENCE</div><button id="orbital-skip" type="button">Skip intro ↗</button>`;
   document.body.appendChild(splash);document.body.classList.add('orbital-playing');
-  const ns='http://www.w3.org/2000/svg';function add(id,tag,attrs){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);get(id).appendChild(el);}
-  for(let i=0;i<230;i++)add('orbital-stars','circle',{cx:i*137.31%1000,cy:i*71.27%650,r:.35+(i%5)*.21,fill:'#e4ecef',opacity:.15+(i%7)*.1});
-  for(let i=0;i<32;i++){const a=i*Math.PI/16,c=Math.cos(a),s=Math.sin(a);add('orbital-panels','path',{d:`M${c*70} ${s*70}L${c*139} ${s*139}`,stroke:'#a2b0b7','stroke-width':1});add('orbital-ribs','path',{d:`M${c*143} ${s*143}l32 -14`,stroke:'#b1bec5','stroke-width':3});}
   let done=false;function finish(){if(done)return;done=true;splash.remove();document.body.classList.remove('orbital-playing');document.removeEventListener('keydown',key);}
   function key(e){if(e.key==='Escape')finish();}document.addEventListener('keydown',key);get('orbital-skip').onclick=finish;
   // Actual shared-element handoff: measure the live navigation text, not a fixed coordinate.

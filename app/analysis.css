@@ -1,0 +1,555 @@
+
+/* STARKSTELLAR — ANALYSIS DESIGN SYSTEM */
+
+body:has(#page-comparisons.active) {
+    background: #f5f4f0;
+}
+
+#page-comparisons {
+    --analysis-ink: #202a2c;
+    --analysis-muted: #697873;
+    --analysis-line: #dddfd8;
+    --analysis-accent: #526a65;
+
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 32px 36px;
+    color: var(--analysis-ink);
+}
+
+#page-comparisons [hidden] {
+    display: none !important;
+}
+
+.analysis-workspace {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Editorial introduction */
+
+.analysis-intro {
+    min-height: 112px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+}
+
+.analysis-intro::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 40%;
+    background:
+        linear-gradient(
+            90deg,
+            #f5f4f0,
+            #f5f4f045 65%,
+            #f5f4f015
+        ),
+        url("./intelligence-data/v35/after.png")
+        center 45% / cover;
+    filter: grayscale(1);
+    opacity: .27;
+    pointer-events: none;
+    mask-image: linear-gradient(
+        to left, #000, transparent
+    );
+}
+
+.analysis-intro-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.analysis-intro h1 {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 500;
+    letter-spacing: -.055em;
+    line-height: 1.05;
+    margin: 0 0 12px;
+}
+
+.analysis-intro p {
+    color: var(--analysis-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Navigation */
+
+.analysis-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid var(--analysis-line);
+    margin: 5px 0 20px;
+}
+
+.analysis-tab {
+    position: relative;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 12px 1px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--analysis-muted);
+    cursor: pointer;
+}
+
+.analysis-tab.active {
+    color: var(--analysis-ink);
+    font-weight: 600;
+}
+
+.analysis-tab.active::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    background: #36534e;
+}
+
+/* Main upload surfaces */
+
+#page-comparisons .stellar-analysis-form {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.analysis-observations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.analysis-observation,
+.analysis-boundary {
+    background: #ffffff;
+    border: 1px solid var(--analysis-line);
+    border-radius: 12px;
+    min-width: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.analysis-card-heading,
+.analysis-boundary h2 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    margin: 0 0 15px;
+}
+
+/* Upload state */
+
+.analysis-upload-group {
+    position: relative;
+    min-width: 0;
+}
+
+#page-comparisons .analysis-dropzone {
+    position: relative;
+    overflow: hidden;
+    min-height: 138px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    padding: 18px;
+    border: 1px dashed #c5cec5;
+    border-radius: 9px;
+    background: #f8f9f6;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+}
+
+#page-comparisons .analysis-dropzone:hover,
+#page-comparisons .analysis-dropzone.drag-active {
+    background: #edf2ed;
+    border-color: #526a65;
+}
+
+#page-comparisons .analysis-dropzone.has-file {
+    background: #eef3ef;
+    border-style: solid;
+    border-color: #b5c5bb;
+    padding-right: 38px;
+}
+
+#page-comparisons .analysis-dropzone.invalid-file {
+    border-color: #bc685b;
+}
+
+.analysis-upload-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    color: var(--analysis-accent);
+}
+
+.analysis-upload-copy {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.analysis-filename {
+    color: #263c39;
+    font-weight: 550;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.analysis-filemeta {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--analysis-muted);
+}
+
+#page-comparisons input.analysis-native-file {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+
+.analysis-dropzone:focus-within {
+    outline: 2px solid #78968a;
+    outline-offset: 3px;
+}
+
+.analysis-clear-file {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    border: 1px solid #d2dbd3;
+    background: #fff;
+    color: #526a65;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.analysis-file-error {
+    display: block;
+    color: #9b4137;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.analysis-file-error:not(:empty) {
+    margin-top: 6px;
+}
+
+/* Acquisition dates */
+
+#page-comparisons .analysis-date-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--analysis-muted);
+}
+
+#page-comparisons .analysis-date-label input {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid #dce1d9;
+    border-radius: 7px;
+    font-size: 12px;
+    color: var(--analysis-ink);
+}
+
+/* Geographic boundary */
+
+.analysis-boundary {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px;
+}
+
+.analysis-boundary h2 {
+    margin-bottom: 5px;
+}
+
+.analysis-boundary-heading p {
+    color: var(--analysis-muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+#page-comparisons .analysis-boundary .analysis-dropzone {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 70px;
+    padding: 11px 15px;
+}
+
+#page-comparisons .analysis-boundary
+.analysis-dropzone.has-file {
+    padding-right: 38px;
+}
+
+/* Advanced configuration */
+
+#page-comparisons .analysis-advanced {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#page-comparisons .analysis-advanced > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--analysis-accent);
+    font-weight: 500;
+    font-size: 13px;
+    padding: 12px 2px;
+    cursor: pointer;
+}
+
+.analysis-advanced summary::-webkit-details-marker {
+    display: none;
+}
+
+.analysis-advanced > summary span {
+    flex: 1;
+}
+
+.analysis-advanced > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-right: 6px;
+    transition: transform .2s ease;
+}
+
+.analysis-advanced[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+#page-comparisons .analysis-advanced .field-help {
+    background: #eaece6;
+    padding: 13px;
+    color: #52645b;
+    font-size: 11px;
+    line-height: 1.6;
+    border-radius: 8px;
+}
+
+/* Primary action */
+
+.analysis-action {
+    background: #202a2c;
+    border-radius: 11px;
+    padding: 17px 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.analysis-engine {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.analysis-engine strong {
+    color: #f2f5f3;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.analysis-engine small {
+    color: #afbfba;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.analysis-action.inputs-ready .analysis-engine small {
+    color: #a8d4b8;
+}
+
+#page-comparisons .analysis-run-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #ffffff;
+    color: #202a2c;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background .2s ease;
+}
+
+#page-comparisons .analysis-run-button:hover {
+    background: #dce6df;
+}
+
+#page-comparisons .analysis-run-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.analysis-process-status {
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: #526a65;
+}
+
+.analysis-process-status:empty {
+    display: none;
+}
+
+/* Actual analysis history */
+
+.analysis-history-view {
+    padding: 8px 0 20px;
+}
+
+.analysis-history-view h2 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    margin: 0 0 18px;
+}
+
+#page-comparisons #recentRuns {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+}
+
+#page-comparisons #recentRuns a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+    align-items: center;
+    background: #fff;
+    color: #202a2c;
+    border: 1px solid var(--analysis-line);
+    border-radius: 10px;
+    padding: 19px 20px;
+    text-decoration: none;
+    transition:
+        background .2s,
+        border-color .2s;
+}
+
+#page-comparisons #recentRuns a:hover {
+    background: #f9faf7;
+    border-color: #9aafa3;
+}
+
+#page-comparisons #recentRuns strong {
+    font-size: 14px;
+    font-weight: 550;
+}
+
+#page-comparisons #recentRuns small {
+    grid-column: 1;
+    color: var(--analysis-muted);
+    font-size: 12px;
+}
+
+#page-comparisons #recentRuns a > span {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 20px;
+    color: var(--analysis-accent);
+}
+
+/* Accessibility */
+
+#page-comparisons button:focus-visible,
+#page-comparisons summary:focus-visible,
+#page-comparisons a:focus-visible {
+    outline: 2px solid #78968a;
+    outline-offset: 3px;
+}
+
+@media(max-width: 700px) {
+    #page-comparisons {
+        padding: 16px 16px 80px;
+    }
+
+    .analysis-intro {
+        min-height: 100px;
+    }
+
+    .analysis-observations,
+    .analysis-boundary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .analysis-observation,
+    .analysis-boundary {
+        padding: 16px;
+    }
+
+    #page-comparisons .analysis-dropzone {
+        min-height: 115px;
+    }
+
+    .analysis-action {
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    #page-comparisons .analysis-run-button {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #page-comparisons * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -21,3 +21,120 @@
 @keyframes orbital-float{0%{transform:translate(13%,7%) scale(1.4) rotate(-15deg);opacity:0}20%{opacity:1}65%{transform:translate(0,-3%) scale(1) rotate(3deg);opacity:.85}100%{transform:translate(-35%,-35%) scale(.35) rotate(24deg);opacity:0}}@keyframes orbital-name-in{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
 @media(max-width:700px){.orbital-landing{padding-top:12px}.orbital-kicker span:last-child{display:none}#orbitalTitle{font-size:clamp(32px,8vw,50px)}.orbital-lead{font-size:15px}.orbital-actions{gap:17px}.orbital-figures{gap:10px}.orbital-figures>div+div{padding-left:10px}.orbital-figures small{font-size:11px}.orbital-figures strong{font-size:clamp(16px,4.6vw,25px)}.orbital-figure figcaption{display:block}.orbital-figure figcaption span{display:block}.orbital-comparison{height:240px}}
 @media(prefers-reduced-motion:reduce){#orbital-splash{display:none!important}body.orbital-playing{overflow:auto}body.orbital-playing .brand>span:last-child>strong{visibility:visible}}
+
+
+/* STELLAR_REALISTIC_INTRO */
+
+#orbital-space {
+    background: #030609;
+    overflow: hidden;
+}
+
+.stellar-spacecraft-scene {
+    position: absolute;
+    inset: -8%;
+    background-image:
+        url("./assets/cinematic/spacecraft-4k.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform-origin: 48% 48%;
+    animation: stellar-camera-flight 4.6s
+        cubic-bezier(.22,.61,.36,1) both;
+    will-change: transform, opacity;
+}
+
+#orbital-space::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 25%,
+        rgba(0,0,0,.36) 100%
+    );
+    pointer-events: none;
+}
+
+#orbital-name {
+    font-family: -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue", sans-serif;
+    font-weight: 400;
+    letter-spacing: .18em;
+    font-size: clamp(24px,5.5vw,92px);
+    text-shadow: 0 2px 30px #000;
+    animation: stellar-wordmark-in
+        1.4s 1s ease both;
+}
+
+#orbital-sub {
+    font-weight: 400;
+    letter-spacing: .25em;
+    animation: stellar-wordmark-in
+        1s 1.7s ease both;
+}
+
+#orbital-skip {
+    background: #080d1280;
+    border: 1px solid #ffffff30;
+    border-radius: 3px;
+    backdrop-filter: blur(12px);
+}
+
+@keyframes stellar-camera-flight {
+    0% {
+        transform:
+            scale(1.12)
+            translate(3%,2%)
+            rotate(-3deg);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    65% {
+        transform:
+            scale(1.02)
+            translate(0,0)
+            rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            scale(.98)
+            translate(-2%,-1%)
+            rotate(1.5deg);
+        opacity: 1;
+    }
+}
+
+@keyframes stellar-wordmark-in {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@media(max-width:700px) {
+    .stellar-spacecraft-scene {
+        background-position: 48% center;
+    }
+
+    #orbital-name {
+        letter-spacing: .12em;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .stellar-spacecraft-scene {
+        animation: none !important;
+    }
+}

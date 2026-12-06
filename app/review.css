@@ -1,0 +1,2103 @@
+
+/* STARKSTELLAR — OBSERVATION WORKSPACE */
+
+#page-review {
+    --rv-bg: #f5f5f2;
+    --rv-dark: #202a2c;
+    --rv-text: #192526;
+    --rv-muted: #687574;
+    --rv-line: #e2e5e0;
+    --rv-accent: #36534e;
+
+    background: var(--rv-bg);
+    color: var(--rv-text);
+    gap: 20px;
+    padding: 20px;
+}
+
+/* DARK OBSERVATION SIDEBAR */
+
+#page-review .queue-panel {
+    background: var(--rv-dark);
+    color: #f7f9f8;
+    border: 1px solid #344143;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px #1523260b;
+    overflow: hidden;
+}
+
+#page-review .queue-heading {
+    padding: 24px 20px 18px;
+    border: 0;
+    background: transparent;
+}
+
+#page-review .queue-heading h1 {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+}
+
+#page-review #queueTotal {
+    font-size: 13px;
+    color: #b6c3c1;
+    margin-top: 7px;
+}
+
+#page-review .queue-search {
+    padding: 4px 16px 14px;
+    display: grid;
+    gap: 12px;
+    background: transparent;
+    border: 0;
+}
+
+#page-review .queue-search input,
+#page-review .queue-search select {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid #ffffff29;
+    background: #ffffff09;
+    border-radius: 9px;
+    color: #f4f7f6;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+    color-scheme: dark;
+}
+
+#page-review .queue-search input::placeholder {
+    color: #aebbb8;
+}
+
+#page-review .queue-search input:focus,
+#page-review .queue-search select:focus {
+    border-color: #a2bbb3;
+    background: #ffffff0d;
+}
+
+#page-review .queue-search select option {
+    background: #202a2c;
+    color: #ffffff;
+}
+
+#page-review .queue-caption {
+    color: #aebbb8;
+    font-size: 11px;
+    padding: 8px 20px;
+    border: 0;
+    background: transparent;
+}
+
+#page-review .site-list {
+    padding: 3px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #526361 transparent;
+}
+
+#page-review .site-list > * {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom-color: #ffffff13;
+    border-radius: 8px;
+    color: #f0f4f2;
+    padding: 15px 12px;
+    transition: background .2s, border-color .2s;
+}
+
+#page-review .site-list > * strong {
+    color: #f4f7f6;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .1px;
+}
+
+#page-review .site-list > * small,
+#page-review .site-list > * span {
+    color: #b5c2bf;
+}
+
+#page-review .site-list > *:hover {
+    background: #ffffff0b;
+}
+
+#page-review .site-list > *.selected,
+#page-review .site-list > *.active,
+#page-review .site-list > *[aria-selected="true"],
+#page-review .site-list > *.stellar-selected {
+    background: #3c514e;
+    border-color: #9fb8b1;
+}
+
+#page-review .queue-heading .icon-button {
+    background: #ffffff08;
+    color: #dce5e2;
+    border-color: #ffffff25;
+}
+
+#page-review .show-more {
+    background: transparent;
+    color: #e0e8e5;
+    border: 0;
+    border-top: 1px solid #ffffff17;
+    padding: 17px 12px;
+    font-size: 12px;
+    transition: background .2s;
+}
+
+#page-review .show-more:hover {
+    background: #ffffff08;
+}
+
+/* MAP WORKSPACE */
+
+#page-review .map-area {
+    border: 1px solid var(--rv-line);
+    border-radius: 18px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 8px 28px #172b2608;
+    min-width: 0;
+    position: relative;
+}
+
+#page-review .map-head {
+    background: #fff;
+    border-color: var(--rv-line);
+    padding: 17px 20px;
+}
+
+#page-review #mapTitle {
+    color: var(--rv-text);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+
+#page-review #mapSubtitle {
+    color: var(--rv-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#page-review #mapCanvas {
+    background: #202a2b;
+}
+
+#page-review .map-tools {
+    gap: 7px;
+}
+
+#page-review .map-tools .icon-button {
+    background: #ffffffed;
+    color: #253634;
+    border: 1px solid #dce1dc;
+    border-radius: 9px;
+    min-width: 35px;
+    min-height: 35px;
+    box-shadow: 0 2px 8px #00000009;
+    transition: background .2s, transform .2s;
+}
+
+#page-review .map-tools .icon-button:hover {
+    background: #e8eeea;
+    transform: translateY(-1px);
+}
+
+/* COMPARISON CONTROLS */
+
+#page-review .compare-box {
+    background: #fff;
+    border-color: var(--rv-line);
+    padding: 15px 20px;
+    color: var(--rv-text);
+}
+
+#page-review .compare-box label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#page-review #compareValue {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-review #compare {
+    accent-color: #36534e;
+    cursor: ew-resize;
+}
+
+#page-review .compare-box input[type="checkbox"] {
+    accent-color: #36534e;
+}
+
+/* EVIDENCE PANEL */
+
+#page-review .detail-panel {
+    background: #fdfdfb;
+    color: var(--rv-text);
+    border: 1px solid var(--rv-line);
+    border-radius: 18px;
+    box-shadow: 0 12px 38px #172b2612;
+}
+
+#page-review .detail-top {
+    border-color: var(--rv-line);
+    padding: 18px;
+}
+
+#page-review .detail-top .eyebrow {
+    color: #71817d;
+    letter-spacing: .13em;
+    font-size: 10px;
+}
+
+#page-review #detailContent {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE WORKSPACE */
+
+@media (max-width: 900px) {
+    #page-review {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    #page-review .queue-panel,
+    #page-review .map-area,
+    #page-review .detail-panel {
+        border-radius: 13px;
+    }
+
+    #page-review .map-head {
+        padding: 14px;
+    }
+
+    #page-review .compare-box {
+        padding: 12px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-review * {
+        transition: none !important;
+    }
+}
+
+
+/* STELLAR_QUEUE_RESTORE */
+
+#page-review {
+    position: relative;
+}
+
+#page-review .stellar-restore-queue {
+    position: absolute;
+    top: 32px;
+    left: 30px;
+    z-index: 30;
+
+    display: grid;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+
+    background: #202a2c;
+    color: #f5f7f6;
+
+    border: 1px solid #455354;
+    border-radius: 11px;
+    box-shadow: 0 4px 16px #00000020;
+
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+#page-review .stellar-restore-queue[hidden] {
+    display: none !important;
+}
+
+#page-review .stellar-restore-queue:hover {
+    background: #3c514e;
+    transform: translateX(2px);
+}
+
+#page-review .stellar-restore-queue:focus-visible {
+    outline: 2px solid #93b4a8;
+    outline-offset: 3px;
+}
+
+#page-review:has(#queuePanel.collapsed) .map-head,
+#page-review:has(#queuePanel[hidden]) .map-head {
+    padding-left: 68px;
+}
+
+@media (max-width: 700px) {
+    #page-review .stellar-restore-queue {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-review .stellar-restore-queue {
+        transition: none;
+    }
+}
+
+
+/* STELLAR_REFINED_CONTROLS */
+
+/* Hide redundant button, retain its DOM ID
+   for compatibility with existing JavaScript. */
+
+#page-review #toggleQueue {
+    display: none !important;
+}
+
+#page-review .map-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#page-review .map-tools .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    height: 36px;
+    min-width: 36px;
+    padding: 0 11px;
+
+    border-radius: 8px;
+    box-shadow: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#page-review #zoomOut {
+    border-radius: 8px 0 0 8px;
+}
+
+#page-review #zoomIn {
+    border-radius: 0 8px 8px 0;
+    margin-left: -9px;
+}
+
+#page-review #focusSite {
+    background: #263c39;
+    color: white;
+    border-color: #263c39;
+}
+
+#page-review #focusSite:hover {
+    background: #3d5752;
+}
+
+/* COMPARISON SLIDER */
+
+#page-review .compare-box {
+    padding: 18px 22px;
+    background: #ffffff;
+}
+
+#page-review #compare {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 10px;
+    background: linear-gradient(
+        to right,
+        #36534e 0%,
+        #36534e var(--position, 50%),
+        #e3e6e3 var(--position, 50%),
+        #e3e6e3 100%
+    );
+    margin: 15px 0;
+    cursor: ew-resize;
+}
+
+#page-review #compare::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 19px;
+    height: 19px;
+    border: 1px solid #cbd5ce;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 5px #00000018;
+    cursor: ew-resize;
+}
+
+#page-review #compare::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border: 1px solid #cbd5ce;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+/* CLASSIFICATION VISIBILITY CHIPS */
+
+#page-review .stellar-layer-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+    border: 1px solid #e0e4df;
+    border-radius: 7px;
+
+    color: #687571;
+    background: #f8f9f7;
+    cursor: pointer;
+    transition: background .18s,
+                border-color .18s,
+                color .18s;
+}
+
+#page-review .stellar-layer-chip:has(input:checked) {
+    color: #263c39;
+    background: #e9eeea;
+    border-color: #a9bab0;
+}
+
+#page-review .stellar-layer-chip:hover {
+    border-color: #8fa39a;
+}
+
+#page-review .stellar-layer-chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+#page-review .stellar-layer-chip:focus-within {
+    outline: 2px solid #789c8c;
+    outline-offset: 2px;
+}
+
+#page-review .stellar-layer-chip:not(:has(input:checked)) {
+    opacity: .72;
+}
+
+#page-review .map-tools button:focus-visible,
+#page-review #compare:focus-visible {
+    outline: 2px solid #789c8c;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    #page-review .compare-box {
+        padding: 12px;
+    }
+
+    #page-review .stellar-layer-chip {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    #page-review .map-tools {
+        gap: 5px;
+    }
+
+    #page-review .map-tools .icon-button {
+        padding: 0 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-review .stellar-layer-chip {
+        transition: none;
+    }
+}
+
+
+/* STELLAR_OVERLAY_CONTROLS */
+
+#page-review .stellar-overlay-controls {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e1e5e1;
+}
+
+#page-review .stellar-opacity-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+#page-review #stellarIntensityValue {
+    font-size: 12px;
+    font-weight: 600;
+    color: #36534e;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-review #stellarOverlayIntensity {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 10px;
+    margin: 7px 0;
+
+    background: linear-gradient(
+        to right,
+        #36534e var(--intensity, 50%),
+        #e3e6e3 var(--intensity, 50%)
+    );
+
+    cursor: ew-resize;
+}
+
+#page-review #stellarOverlayIntensity::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 1px solid #a9bab0;
+    background: #fff;
+    box-shadow: 0 2px 6px #00000012;
+}
+
+#page-review .stellar-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #71817d;
+    margin-top: 5px;
+}
+
+#page-review .stellar-mode-control {
+    display: grid;
+    gap: 6px;
+}
+
+#page-review #stellarOverlayMode {
+    border: 1px solid #dce3dd;
+    border-radius: 7px;
+    background: #f7f8f6;
+    color: #263c39;
+    font-size: 12px;
+    padding: 7px 12px;
+}
+
+#page-review .stellar-isolate {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+/* Match classification legend to the
+   higher-contrast map palette. */
+
+#page-review .stellar-layer-chip {
+    transition: background .2s, border-color .2s;
+}
+
+#page-review .stellar-layer-chip:has(input:checked) {
+    background: #e3ebe5;
+    border-color: #92aa9a;
+    font-weight: 600;
+}
+
+@media(max-width: 700px) {
+    #page-review .stellar-overlay-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+
+
+/* STELLAR_COMPACT_WORKSPACE */
+
+#page-review .map-area {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+}
+
+#page-review .map-head {
+    grid-row: 1;
+    grid-column: 1;
+    padding: 10px 16px;
+    padding-right: 245px;
+    min-height: 54px;
+    box-sizing: border-box;
+}
+
+#page-review #mapTitle {
+    font-size: 16px;
+}
+
+#page-review #mapSubtitle {
+    font-size: 11px;
+}
+
+#page-review #mapCanvas {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: block;
+}
+
+#page-review .map-tools {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 5;
+    gap: 6px;
+}
+
+#page-review .map-tools .icon-button {
+    min-width: 30px;
+    min-height: 30px;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11px;
+}
+
+#page-review #zoomIn {
+    margin-left: -7px;
+}
+
+/* Compact bottom control deck */
+
+#page-review .compare-box {
+    grid-row: 3;
+    grid-column: 1;
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
+
+    padding: 10px 14px;
+    background: #fff;
+}
+
+#page-review .stellar-compact-swipe {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#page-review .stellar-compact-swipe > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+#page-review .stellar-compact-swipe label {
+    font-size: 11px;
+}
+
+#page-review #compare {
+    flex: 1;
+    width: auto;
+    min-width: 40px;
+    height: 4px;
+    margin: 9px 0;
+}
+
+#page-review #compare::-webkit-slider-thumb {
+    width: 15px;
+    height: 15px;
+}
+
+/* Compact classification layer row */
+
+#page-review .stellar-compact-layers {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+
+    padding: 0;
+    margin: 0;
+    border: 0;
+    font-size: 11px;
+    min-width: 0;
+}
+
+#page-review .stellar-layer-chip {
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    min-height: 26px;
+}
+
+#page-review .stellar-layer-chip:not(
+    :has(input:checked)
+) {
+    opacity: .55;
+}
+
+/* Expandable display settings */
+
+#page-review .stellar-display-menu {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+}
+
+#page-review .stellar-display-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    list-style: none;
+    cursor: pointer;
+    background: #f5f7f4;
+    color: #263c39;
+    border: 1px solid #dce3dd;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#page-review .stellar-display-menu
+summary::-webkit-details-marker {
+    display: none;
+}
+
+#page-review .stellar-display-menu[open]
+summary {
+    background: #e4ebe5;
+    border-color: #92aa9a;
+}
+
+#page-review .stellar-display-menu
+.stellar-overlay-controls {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 0;
+    z-index: 40;
+
+    width: min(310px, calc(100vw - 52px));
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    background: #fff;
+    padding: 18px;
+    margin: 0;
+    border: 1px solid #dce3dd;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #14292326;
+}
+
+#page-review .stellar-display-menu:not([open])
+.stellar-overlay-controls {
+    display: none;
+}
+
+@media(max-width: 700px) {
+    #page-review .map-head {
+        padding: 10px 12px;
+        padding-right: 170px;
+    }
+
+    #page-review .map-tools .icon-button {
+        padding: 0 5px;
+        min-width: 25px;
+    }
+
+    #page-review .map-tools .icon-button span {
+        display: none;
+    }
+
+    #page-review .stellar-compact-swipe {
+        gap: 8px;
+    }
+
+    #page-review .compare-box {
+        padding: 8px;
+        gap: 7px;
+    }
+}
+
+
+/* STELLAR — WORKSPACE LAYOUT CORRECTION */
+
+#page-review .map-area {
+    display: flex !important;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#page-review .map-head {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px !important;
+    padding-right: 235px !important;
+    box-sizing: border-box;
+}
+
+#page-review .map-head > div {
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+}
+
+#page-review #mapSubtitle {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#page-review #mapCanvas {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 0;
+    width: 100% !important;
+    height: 0;
+    min-height: 0;
+    min-width: 0;
+    display: block;
+}
+
+#page-review .compare-box {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 14px !important;
+}
+
+#page-review .stellar-compact-swipe {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+}
+
+#page-review .stellar-compact-swipe > div {
+    flex: 0 0 auto;
+    width: auto !important;
+    gap: 8px;
+}
+
+#page-review #compare {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0 !important;
+}
+
+#page-review .stellar-compact-layers {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#page-review .stellar-layer-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 5px 8px !important;
+}
+
+#page-review .stellar-display-menu {
+    position: relative;
+    align-self: flex-end;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#page-review .stellar-display-menu summary {
+    min-height: 26px;
+    box-sizing: border-box;
+}
+
+#page-review .map-tools {
+    top: 12px;
+    right: 14px;
+}
+
+@media(max-width: 700px) {
+    #page-review .map-head {
+        padding-right: 150px !important;
+    }
+
+    #page-review .stellar-compact-swipe {
+        gap: 8px;
+    }
+
+    #page-review .stellar-compact-layers {
+        gap: 4px;
+    }
+}
+
+
+/* STELLAR — MINIMAL LOCATION HEADER */
+
+#page-review .map-head {
+    min-height: 48px;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+}
+
+#page-review #mapTitle {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.4px;
+}
+
+#page-review #mapSubtitle {
+    font-size: 10px;
+    color: #71817d;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .3px;
+    margin-top: 3px;
+}
+
+#page-review #mapSubtitle[hidden] {
+    display: none !important;
+}
+
+
+
+/* STELLAR_REVIEW_V2 */
+
+/* Explicit workspace ordering */
+
+#page-review .map-head {
+    order: 0;
+    padding: 9px 14px !important;
+    padding-right: 270px !important;
+    flex: 0 0 auto;
+}
+
+#page-review #mapCanvas {
+    order: 1;
+    flex: 1 1 0;
+}
+
+#page-review .compare-box {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 5px;
+    padding: 8px 12px !important;
+}
+
+#page-review .map-tools {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    top: 10px;
+    right: 12px;
+}
+
+#page-review #mapTitle {
+    font-size: 16px;
+}
+
+#page-review #mapSubtitle {
+    font-size: 11px;
+}
+
+/* Consistent search and filter sizes */
+
+#page-review .queue-search input,
+#page-review .queue-search select {
+    height: 42px !important;
+    min-height: 42px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+/* Compact classification deck */
+
+#page-review .stellar-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+#page-review .stellar-bottom-row
+.stellar-compact-layers {
+    flex: 1;
+    width: auto;
+}
+
+#page-review .stellar-display-menu {
+    align-self: center;
+    flex-shrink: 0;
+}
+
+#page-review .stellar-layer-chip {
+    padding: 4px 7px !important;
+    min-height: 24px;
+    font-size: 11px;
+}
+
+/* Actual observation dates */
+
+#page-review .stellar-observation-dates {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    z-index: 6;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+#page-review .stellar-date {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    color: #fff;
+    background: #152123e8;
+    border: 1px solid #ffffff24;
+}
+
+#page-review .stellar-date small {
+    font-size: 9px;
+    letter-spacing: .12em;
+    color: #c2cfca;
+}
+
+#page-review .stellar-date strong {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Expanded map workspace */
+
+body.stellar-fullscreen-active {
+    overflow: hidden !important;
+}
+
+#page-review .stellar-map-fullscreen {
+    position: fixed !important;
+    inset: 12px !important;
+    z-index: 1000 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    box-shadow: 0 0 0 100vmax #10191d;
+    border-radius: 12px;
+}
+
+#page-review #stellarFullscreen {
+    margin-left: 2px;
+}
+
+/* Compact evidence panel */
+
+#page-review .detail-top {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#page-review .stellar-candidate-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+}
+
+#page-review .stellar-candidate-nav span {
+    font-size: 11px;
+    color: #687574;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-review .stellar-candidate-nav button {
+    width: 30px;
+    min-height: 30px;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+}
+
+#page-review .stellar-candidate-nav button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+#page-review #detailContent h2 {
+    font-size: 23px;
+    letter-spacing: -.7px;
+}
+
+#page-review #detailContent .facts {
+    gap: 7px;
+}
+
+#page-review #detailContent .fact {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+#page-review #detailContent .v40-evidence {
+    padding: 12px;
+    font-size: 12px;
+}
+
+#page-review #detailContent .detail-section {
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+#page-review .stellar-evidence-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 9px 10px;
+    background: #eef1ec;
+    border: 1px solid #d7dfd7;
+    color: #263c39;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+/* Enlarged evidence dialog */
+
+#stellarEvidenceViewer {
+    width: min(1100px, 92vw);
+    max-height: 92vh;
+    padding: 22px;
+    border: 1px solid #dce3dd;
+    border-radius: 16px;
+    color: #192526;
+    background: #f9faf7;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+#stellarEvidenceViewer::backdrop {
+    background: #081214cc;
+    backdrop-filter: blur(5px);
+}
+
+.stellar-viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.stellar-viewer-head strong {
+    display: block;
+    font-size: 22px;
+}
+
+.stellar-viewer-head small {
+    display: block;
+    color: #71817d;
+    margin-top: 4px;
+}
+
+.stellar-viewer-images {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.stellar-viewer-images figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.stellar-viewer-images canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    background: #202a2c;
+}
+
+.stellar-viewer-images figcaption {
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stellar-viewer-note {
+    color: #687574;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 16px 0 0;
+}
+
+@media(max-width:700px) {
+    #page-review .map-head {
+        padding-right: 190px !important;
+    }
+
+    #page-review .stellar-date {
+        padding: 6px 8px;
+    }
+
+    #page-review .stellar-date strong {
+        font-size: 10px;
+    }
+
+    #page-review .stellar-bottom-row {
+        align-items: flex-end;
+    }
+
+    #page-review .stellar-map-fullscreen {
+        inset: 4px !important;
+    }
+
+    #stellarEvidenceViewer {
+        padding: 12px;
+    }
+
+    .stellar-viewer-images {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* STELLAR — ALIGNED TEMPORAL COMPARISON */
+
+#page-review .stellar-compact-swipe {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    width: 100%;
+}
+
+#page-review .stellar-compact-swipe > div {
+    display: flex;
+    justify-content: space-between;
+    width: 100% !important;
+}
+
+#page-review #compare {
+    flex: none;
+    width: calc(100% + 24px) !important;
+    margin: 6px -12px 8px !important;
+    box-sizing: border-box;
+}
+
+
+/* STELLAR — SIDEBAR RESTORE ALIGNMENT */
+
+#page-review .stellar-restore-queue {
+    top: 30px;
+    left: 30px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+#page-review .stellar-restore-queue svg {
+    width: 18px;
+    height: 18px;
+}
+
+#page-review:has(#queuePanel.collapsed) .map-head,
+#page-review:has(#queuePanel[hidden]) .map-head {
+    padding-left: 62px !important;
+}
+
+#page-review .stellar-map-fullscreen .map-head {
+    padding-left: 14px !important;
+}
+
+body.stellar-fullscreen-active
+#stellarRestoreQueue {
+    display: none !important;
+}
+
+@media(max-width:700px) {
+    #page-review .map-head {
+        padding-left: 14px !important;
+    }
+}
+
+
+/* STELLAR — LOCATION HEADER ALIGNMENT */
+
+#page-review .map-head > div {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+}
+
+#page-review #mapTitle {
+    white-space: nowrap;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+#page-review #mapSubtitle {
+    white-space: nowrap;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    font-size: 11px;
+    letter-spacing: .1px;
+}
+
+#page-review .map-head {
+    padding-right: 240px !important;
+}
+
+#page-review:has(#queuePanel.collapsed) .map-head {
+    padding-left: 62px !important;
+}
+
+@media(max-width: 700px) {
+    #page-review .map-head {
+        padding-right: 14px !important;
+        padding-bottom: 45px !important;
+    }
+
+    #page-review .map-tools {
+        top: 52px;
+    }
+}
+
+
+
+/* STELLAR — UNIFIED INSPECTION IDENTITY */
+
+#page-review .detail-panel {
+    background: #202a2c;
+    color: #edf2ef;
+    border: 1px solid #344143;
+    box-shadow: none;
+    border-radius: 18px;
+    color-scheme: dark;
+}
+
+#page-review .detail-top {
+    background: transparent;
+    border-bottom: 1px solid #ffffff17;
+    padding: 20px 16px 12px;
+}
+
+#page-review .detail-top > .eyebrow {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.7px;
+    text-transform: none;
+}
+
+#page-review .detail-panel .icon-button {
+    background: #ffffff08;
+    color: #e0e8e5;
+    border-color: #ffffff25;
+    box-shadow: none;
+    border-radius: 8px;
+}
+
+#page-review .detail-panel .icon-button:hover {
+    background: #ffffff15;
+}
+
+#page-review .stellar-candidate-nav span {
+    color: #b6c3c1;
+}
+
+#page-review #detailContent {
+    color: #e5ece9;
+}
+
+#page-review #detailContent > .eyebrow {
+    color: #aebbb8;
+    font-size: 10px;
+    letter-spacing: .12em;
+}
+
+#page-review #detailContent h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin: 9px 0 12px;
+    font-weight: 600;
+}
+
+#page-review #detailContent h3,
+#page-review #detailContent strong {
+    color: #edf2ef;
+}
+
+#page-review #detailContent p,
+#page-review #detailContent small {
+    color: #b6c3c1;
+}
+
+#page-review #detailContent .status {
+    background: #ffffff0c;
+    color: #e9eeeb;
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+/* Restrained information surfaces */
+
+#page-review #detailContent .v40-evidence,
+#page-review #detailContent .fact {
+    background: #ffffff06;
+    border: 1px solid #ffffff13;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+#page-review #detailContent .v40-evidence {
+    padding: 12px;
+    margin: 16px 0;
+}
+
+#page-review #detailContent .v40-evidence p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#page-review #detailContent .fact {
+    padding: 11px 12px;
+}
+
+#page-review #detailContent .fact strong {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+#page-review #detailContent .facts {
+    gap: 7px;
+}
+
+#page-review #detailContent .detail-section {
+    border-color: #ffffff18;
+}
+
+#page-review #detailContent .evidence-images canvas {
+    border: 1px solid #ffffff18;
+    border-radius: 8px;
+}
+
+#page-review #detailContent .evidence-images small {
+    color: #b6c3c1;
+    font-size: 10px;
+}
+
+/* Evidence actions */
+
+#page-review .stellar-evidence-button,
+#page-review .detail-panel .primary-button {
+    background: #ffffff09;
+    color: #e5ece9;
+    border: 1px solid #ffffff28;
+    border-radius: 8px;
+    box-shadow: none;
+    transition: background .2s;
+}
+
+#page-review .stellar-evidence-button:hover,
+#page-review .detail-panel .primary-button:hover {
+    background: #3c514e;
+}
+
+#page-review .detail-panel .caution {
+    color: #e3d0ab;
+    background: #cba46a0a;
+    border-color: #cba46a38;
+}
+
+#page-review .detail-panel .review-notes {
+    background: transparent;
+    color: #dce5e1;
+    border-color: #ffffff20;
+}
+
+#page-review .detail-panel input,
+#page-review .detail-panel select,
+#page-review .detail-panel textarea {
+    background: #263335;
+    color: #edf2ef;
+    border-color: #ffffff25;
+}
+
+#page-review #detailContent {
+    scrollbar-width: thin;
+    scrollbar-color: #526361 transparent;
+}
+
+#page-review .detail-panel button:focus-visible,
+#page-review .detail-panel a:focus-visible {
+    outline: 2px solid #a2bbb3;
+    outline-offset: 3px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #page-review .detail-panel * {
+        transition: none !important;
+    }
+}
+
+
+
+/* STELLAR_INSPECTION_REFINED */
+
+#page-review .detail-top {
+    padding: 15px 15px 11px;
+}
+
+#page-review #detailContent {
+    padding: 15px;
+    line-height: 1.5;
+}
+
+#page-review .stellar-inspection-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#page-review .stellar-inspection-heading h2 {
+    font-size: 23px !important;
+    margin: 0 !important;
+}
+
+#page-review .stellar-inspection-heading > span {
+    color: #aebbb8;
+    font-size: 11px;
+}
+
+#page-review .stellar-inspection-class {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 5px 0 !important;
+    margin: 5px 0 10px;
+    color: var(--class-color) !important;
+}
+
+#page-review .stellar-inspection-class::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--class-color);
+    border-radius: 50%;
+}
+
+#page-review #detailContent .facts {
+    display: grid;
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+    gap: 12px;
+    margin: 8px 0 17px;
+    padding: 12px 0;
+    border-top: 1px solid #ffffff18;
+    border-bottom: 1px solid #ffffff18;
+}
+
+#page-review #detailContent .fact {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    min-width: 0;
+}
+
+#page-review #detailContent .fact small {
+    font-size: 11px;
+}
+
+#page-review #detailContent .fact strong {
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#page-review .stellar-section-heading {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+#page-review #detailContent .evidence-images {
+    gap: 8px;
+    margin: 0;
+}
+
+#page-review #detailContent .evidence-images canvas {
+    border: 0;
+    border-radius: 7px;
+}
+
+#page-review .stellar-evidence-button {
+    background: #3c514e !important;
+    margin: 10px 0 16px;
+    padding: 9px;
+    font-size: 12px;
+}
+
+#page-review #detailContent .v40-evidence {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #ffffff18;
+    border-bottom: 1px solid #ffffff18;
+    border-radius: 0;
+    padding: 13px 0;
+    margin: 10px 0;
+}
+
+#page-review .stellar-score-chart {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#page-review .stellar-score-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #b6c3c1;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+#page-review .stellar-score-label strong {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-review .stellar-score-track {
+    height: 4px;
+    background: #ffffff15;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#page-review .stellar-score-track > div {
+    height: 100%;
+    border-radius: 8px;
+}
+
+#page-review .stellar-technical-details,
+#page-review #detailContent .review-notes {
+    border: 0;
+    border-bottom: 1px solid #ffffff18;
+    border-radius: 0;
+    padding: 10px 0;
+    margin: 0;
+}
+
+#page-review .stellar-technical-details summary,
+#page-review #detailContent .review-notes summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: #edf2ef;
+}
+
+#page-review #detailContent .stellar-external-reference {
+    padding: 12px 0;
+    margin: 0;
+}
+
+#page-review .stellar-external-reference .primary-button {
+    background: #ffffff08 !important;
+    color: #e5ece9 !important;
+    border: 1px solid #ffffff28 !important;
+    box-shadow: none;
+    font-size: 12px;
+}
+
+#page-review .stellar-external-reference p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+
+/* STELLAR_INSPECTION_LAYOUT_FIX */
+
+/* Prevent overlapping header and content */
+
+#page-review #detailPanel.open {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0;
+    overflow: hidden !important;
+}
+
+#page-review #detailPanel .detail-top {
+    position: relative !important;
+    inset: auto !important;
+
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    flex: 0 0 auto;
+    height: auto !important;
+    min-height: 0;
+    padding: 16px !important;
+
+    background: #202a2c;
+    border-bottom: 1px solid #ffffff18;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+#page-review .detail-top > .eyebrow {
+    position: static !important;
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+#page-review #closeDetail {
+    position: static !important;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+}
+
+#page-review .stellar-candidate-nav {
+    position: static !important;
+    grid-column: 1 / -1;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+#page-review .stellar-candidate-nav button {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    border-radius: 7px;
+}
+
+#page-review #detailContent {
+    position: relative !important;
+    inset: auto !important;
+
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden;
+
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+
+    padding: 16px !important;
+    box-sizing: border-box;
+}
+
+#page-review #detailContent > * {
+    position: relative !important;
+    inset: auto !important;
+    flex-shrink: 0;
+}
+
+/* Candidate identity */
+
+#page-review .stellar-inspection-heading {
+    order: 0;
+    margin: 0 0 5px;
+}
+
+#page-review .stellar-inspection-heading h2 {
+    font-size: 22px !important;
+    line-height: 1.3;
+    margin: 0 !important;
+}
+
+#page-review .stellar-inspection-class {
+    order: 1;
+    align-self: flex-start;
+    margin: 0 0 12px !important;
+    font-size: 12px;
+}
+
+/* Compact geographic information */
+
+#page-review #detailContent .facts {
+    order: 2;
+    display: grid !important;
+    grid-template-columns:
+        minmax(0, .8fr) minmax(0, 1.2fr);
+
+    gap: 12px;
+    padding: 12px 0;
+    margin: 0 0 16px;
+
+    border-top: 1px solid #ffffff15;
+    border-bottom: 1px solid #ffffff15;
+}
+
+#page-review #detailContent .fact {
+    min-width: 0;
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+}
+
+#page-review #detailContent .fact small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    color: #aebbb8;
+}
+
+#page-review #detailContent .fact strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Evidence hierarchy */
+
+#page-review .stellar-section-heading {
+    order: 3;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+#page-review #detailContent .evidence-images {
+    order: 4;
+    margin: 0;
+}
+
+#page-review #stellarOpenEvidence {
+    order: 5;
+    margin: 10px 0 16px;
+    min-height: 34px;
+}
+
+#page-review #detailContent .v40-evidence {
+    order: 6;
+    margin: 0 0 14px;
+    padding: 14px 0;
+    border-top: 1px solid #ffffff15;
+    border-bottom: 0;
+}
+
+#page-review .stellar-score-chart {
+    gap: 9px;
+    margin: 10px 0;
+}
+
+#page-review #detailContent .v40-evidence small {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Simplified external reference */
+
+#page-review #detailContent
+.stellar-external-reference {
+    order: 7;
+    padding: 14px 0 !important;
+    margin: 0 !important;
+
+    border: 0;
+    border-top: 1px solid #ffffff15;
+}
+
+#page-review .stellar-external-reference h3 {
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+#page-review .stellar-external-reference
+.primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 35px;
+    padding: 8px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+
+    background: #ffffff08 !important;
+    color: #e5ece9 !important;
+}
+
+#page-review .stellar-external-reference p {
+    margin: 9px 0 0;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #aebbb8;
+}
+
+/* Clean expandable sections */
+
+#page-review .stellar-technical-details {
+    order: 8;
+}
+
+#page-review #detailContent .review-notes {
+    order: 10;
+}
+
+#page-review .stellar-technical-details,
+#page-review #detailContent .review-notes {
+    background: #ffffff04;
+    border: 1px solid #ffffff12;
+    border-radius: 8px;
+
+    padding: 0 !important;
+    margin: 4px 0 !important;
+    overflow: hidden;
+}
+
+#page-review .stellar-technical-details summary,
+#page-review #detailContent .review-notes summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 500;
+
+    list-style: none;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+#page-review .stellar-technical-details
+summary::-webkit-details-marker,
+#page-review .review-notes
+summary::-webkit-details-marker {
+    display: none;
+}
+
+#page-review .stellar-technical-details summary::after,
+#page-review .review-notes summary::after {
+    content: "+";
+    font-size: 16px;
+    color: #aebbb8;
+}
+
+#page-review .stellar-technical-details[open]
+summary::after,
+#page-review .review-notes[open]
+summary::after {
+    content: "−";
+}
+
+#page-review .stellar-technical-details summary:hover,
+#page-review .review-notes summary:hover {
+    background: #ffffff09;
+}
+
+#page-review .stellar-technical-details .detail-section {
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    border: 0;
+}
+
+#page-review #detailContent .review-notes > :not(summary) {
+    margin: 10px 12px;
+}
+
+/* Restrained scientific caution */
+
+#page-review #detailContent .caution {
+    order: 9;
+
+    background: #d4ad7208 !important;
+    color: #dbc8a8 !important;
+
+    border: 0 !important;
+    border-left: 2px solid #b69765 !important;
+    border-radius: 0 6px 6px 0;
+
+    padding: 9px 11px !important;
+    margin: 10px 0 !important;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-review .detail-panel * {
+        transition: none !important;
+    }
+}

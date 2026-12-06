@@ -1,0 +1,35 @@
+{
+  "experiment": "starkstellar_v24",
+  "architecture": "SiameseUNet",
+  "trainable_parameters": 488433,
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12"
+  ],
+  "patch_size": 128,
+  "train_stride": 64,
+  "validation_stride": 64,
+  "batch_size": 4,
+  "max_epochs": 30,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "positive_weight": 5.0,
+  "optimizer": "AdamW",
+  "loss": "WeightedBCE+Dice",
+  "seed": 42,
+  "early_stopping_patience": 7,
+  "primary_metric": "f1",
+  "pretrained": false,
+  "device": "mps",
+  "validation_cities": [
+    "beirut",
+    "nantes",
+    "pisa"
+  ],
+  "status": "planned",
+  "research_hypothesis": "Larger spatial patches and overlapping validation inference may improve change detection generalization."
+}

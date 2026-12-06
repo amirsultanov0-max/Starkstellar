@@ -45,6 +45,9 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def do_GET(self):
+        if self.path.split("?",1)[0] == "/research-studio" or self.path.startswith("/research-studio/"):
+            from studio_bridge import serve
+            return serve(self, "GET")
         parsed=urlsplit(self.path)
         if parsed.path == "/api/evidence":
             from evidence import get_evidence
@@ -117,6 +120,9 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
+        if self.path.split("?",1)[0] == "/research-studio" or self.path.startswith("/research-studio/"):
+            from studio_bridge import serve
+            return serve(self, "POST")
         if self.path == "/api/annotations":
             try:
                 length=int(self.headers.get("Content-Length","0"))

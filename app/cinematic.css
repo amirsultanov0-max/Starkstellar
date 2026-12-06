@@ -1,0 +1,275 @@
+/* STARKSTELLAR — CINEMATIC IDENTITY */
+
+#page-overview {
+    padding: 0 !important;
+    max-width: none !important;
+}
+
+#page-overview > :not(#orbitalLanding) {
+    display: none !important;
+}
+
+#orbitalLanding {
+    --ink: #f1f2ed;
+    --muted: #c0c9c2;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100svh - 72px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: clamp(40px, 7vw, 110px);
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    background: #111b17;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#orbitalLanding[hidden] {
+    display: none !important;
+}
+
+#orbitalLanding::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background:
+        url("./intelligence-data/v35/after.png")
+        center 48% / cover no-repeat;
+    filter: saturate(.68) brightness(.72);
+    animation: stellar-landscape 24s ease-out both;
+}
+
+#orbitalLanding::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9,17,14,.84) 0%,
+            rgba(9,17,14,.42) 48%,
+            rgba(9,17,14,.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #101915 0%,
+            transparent 65%
+        );
+    pointer-events: none;
+}
+
+.stellar-grid {
+    position: absolute;
+    inset: 36px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid #ffffff20;
+    background-image:
+        linear-gradient(
+            #ffffff13 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #ffffff13 1px,
+            transparent 1px
+        );
+    background-size: 11.11% 16.66%;
+    mask-image: linear-gradient(
+        #000,
+        transparent 75%
+    );
+}
+
+#orbitalLanding .orbital-kicker {
+    display: none;
+}
+
+#orbitalLanding h1 {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        sans-serif;
+    font-size: clamp(55px, 7.7vw, 138px);
+    font-weight: 400;
+    line-height: .96;
+    letter-spacing: -.065em;
+    max-width: 1150px;
+    margin: 0 0 30px;
+    color: #f4f5ef;
+    text-shadow: none;
+    animation: stellar-reveal .95s .1s both;
+}
+
+#orbitalLanding h1 em {
+    font-style: normal;
+    font-weight: 300;
+    color: #b4c6bb;
+}
+
+#orbitalLanding .orbital-lead {
+    font-size: clamp(15px, 1.25vw, 20px);
+    line-height: 1.65;
+    letter-spacing: -.015em;
+    max-width: 490px;
+    margin: 0 0 32px;
+    color: #c5cec7;
+    animation: stellar-reveal .95s .23s both;
+}
+
+#orbitalLanding .orbital-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 50px;
+    animation: stellar-reveal .95s .35s both;
+}
+
+#orbitalLanding .orbital-actions button {
+    min-height: 51px;
+    padding: 14px 23px;
+    border: 1px solid #ffffff45;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .01em;
+    box-shadow: none;
+    transition:
+        background .25s,
+        color .25s,
+        transform .25s;
+}
+
+#orbitalLanding #orbitalExplore {
+    background: #f3f4ef;
+    color: #18221c;
+    border-color: #f3f4ef;
+}
+
+#orbitalLanding #orbitalMethod {
+    background: #ffffff0a;
+    color: #f3f4ef;
+}
+
+#orbitalLanding .orbital-actions button:hover {
+    transform: translateY(-2px);
+}
+
+#orbitalLanding #orbitalMethod:hover {
+    background: #ffffff20;
+}
+
+#orbitalLanding .orbital-figure {
+    display: none;
+}
+
+#orbitalLanding .orbital-figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid #ffffff35;
+    border-bottom: 1px solid #ffffff20;
+    background: transparent;
+    animation: stellar-reveal .95s .48s both;
+}
+
+#orbitalLanding .orbital-figures > div {
+    padding: 24px 20px;
+    border-right: 1px solid #ffffff20;
+    background: transparent;
+}
+
+#orbitalLanding .orbital-figures > div:first-child {
+    padding-left: 0;
+}
+
+#orbitalLanding .orbital-figures > div:last-child {
+    border-right: 0;
+}
+
+#orbitalLanding .orbital-figures strong {
+    display: block;
+    color: #f1f3ee;
+    font-size: clamp(24px, 3.2vw, 54px);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+}
+
+#orbitalLanding .orbital-figures small {
+    display: block;
+    margin-top: 9px;
+    color: #a6b5aa;
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+#orbitalLanding .orbital-credit {
+    display: none;
+}
+
+@keyframes stellar-landscape {
+    from { transform: scale(1.065); }
+    to { transform: scale(1); }
+}
+
+@keyframes stellar-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    #orbitalLanding {
+        min-height: calc(100svh - 110px);
+        padding: 65px 25px 35px;
+    }
+
+    .stellar-grid {
+        inset: 14px;
+    }
+
+    #orbitalLanding h1 {
+        font-size: clamp(48px, 11vw, 76px);
+        margin-bottom: 24px;
+    }
+
+    #orbitalLanding .orbital-actions {
+        margin-bottom: 30px;
+    }
+
+    #orbitalLanding .orbital-figures > div {
+        padding: 17px 9px;
+    }
+
+    #orbitalLanding .orbital-figures strong {
+        font-size: 23px;
+    }
+
+    #orbitalLanding .orbital-figures small {
+        font-size: 8px;
+        letter-spacing: .035em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #orbitalLanding *,
+    #orbitalLanding::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}

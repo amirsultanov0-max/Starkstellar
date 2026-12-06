@@ -1,0 +1,606 @@
+
+/* STARKSTELLAR — ORBITAL MOTION SYSTEM */
+
+#orbitalLanding::before {
+    background: #080f16;
+    animation: none;
+}
+
+.stellar-earth-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+    pointer-events: none;
+    filter: saturate(.8) brightness(.85);
+}
+
+#orbitalLanding::after {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,10,17,.72),
+            rgba(3,10,17,.15) 70%
+        ),
+        linear-gradient(
+            0deg,
+            #080f16 0%,
+            transparent 55%
+        );
+}
+
+#orbitalLanding {
+    background: #080f16;
+    min-height: calc(100svh - 62px);
+}
+
+#orbitalLanding h1 {
+    font-size: clamp(52px, 7vw, 120px);
+    font-weight: 400;
+    letter-spacing: -.055em;
+}
+
+#orbitalLanding h1 em {
+    color: #d1e0e9;
+}
+
+#orbitalLanding .orbital-lead {
+    color: #d0d8df;
+}
+
+.stellar-grid {
+    inset: 32px;
+    background-size: 10% 16.66%;
+    opacity: .7;
+}
+
+.stellar-footage-credit {
+    position: absolute;
+    right: 35px;
+    bottom: 15px;
+    font-size: 10px;
+    color: #cbd4db;
+    letter-spacing: .04em;
+    text-decoration: none;
+    opacity: .75;
+}
+
+/* Integrated navigation */
+
+body:has(#page-overview.active #orbitalLanding:not([hidden])) .topbar {
+    background: #080f16;
+    border-bottom-color: #ffffff18;
+    color: #f1f4f5;
+}
+
+body:has(#page-overview.active #orbitalLanding:not([hidden])) .brand strong {
+    color: #f1f4f5;
+}
+
+body:has(#page-overview.active #orbitalLanding:not([hidden])) .brand small {
+    color: #a6b4be;
+}
+
+body:has(#page-overview.active #orbitalLanding:not([hidden])) .primary-nav button {
+    color: #b3c0c8;
+}
+
+body:has(#page-overview.active #orbitalLanding:not([hidden])) .primary-nav button.active {
+    color: #ffffff;
+}
+
+body:has(#page-overview.active #orbitalLanding:not([hidden])) .run-pill {
+    background: #ffffff09;
+    color: #d0d9df;
+    border-color: #ffffff20;
+}
+
+.topbar,
+.topbar button,
+.brand strong,
+.brand small,
+.run-pill {
+    transition:
+        background-color .45s ease,
+        color .45s ease,
+        border-color .45s ease;
+}
+
+/* Lightweight page transitions */
+
+.page.stellar-enter {
+    animation:
+        stellar-page-in .55s
+        cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes stellar-page-in {
+    from {
+        opacity: .15;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+::view-transition-old(root) {
+    animation: stellar-exit .25s ease both;
+}
+
+::view-transition-new(root) {
+    animation: stellar-arrive .45s ease both;
+}
+
+@keyframes stellar-exit {
+    to { opacity: 0; }
+}
+
+@keyframes stellar-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media(max-width:700px) {
+    #orbitalLanding h1 {
+        font-size: clamp(45px,10vw,76px);
+    }
+
+    .stellar-footage-credit {
+        right: 15px;
+        bottom: 8px;
+    }
+
+    .stellar-grid {
+        inset: 14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .page.stellar-enter,
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+
+    .stellar-earth-video {
+        display: none;
+    }
+
+    #orbitalLanding::before {
+        background:
+          url("./intelligence-data/v35/after.png")
+          center / cover;
+    }
+}
+
+
+/* STELLAR — CINEMATIC LOADING OPTIMISATION */
+
+#orbitalLanding::before {
+    background:
+        #080f16
+        url("./assets/cinematic/earth-borderless-poster.jpg")
+        center / cover no-repeat;
+    filter: saturate(.8) brightness(.85);
+}
+
+.stellar-earth-video {
+    transition: opacity .85s ease;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .stellar-earth-video {
+        transition: none;
+    }
+}
+
+
+
+/* STARKSTELLAR — BRAND IDENTITY */
+
+.brand-mark.stellar-brand-mark {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.stellar-brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.brand:hover .stellar-brand-mark img {
+    transform: scale(1.08);
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .stellar-brand-mark img {
+        transition: none;
+    }
+}
+
+
+/* STELLAR_VECTOR_BRAND */
+
+.brand-mark.stellar-vector-mark {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    color: #263b49;
+    overflow: visible;
+}
+
+body:has(#page-overview.active)
+.stellar-vector-mark {
+    color: #e2e8ef;
+}
+
+.stellar-vector-mark svg {
+    width: 100%;
+    height: 100%;
+    transition: transform .5s ease;
+}
+
+.brand:hover .stellar-vector-mark svg {
+    transform: rotate(-8deg);
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .stellar-vector-mark svg {
+        transition: none;
+    }
+    .brand:hover .stellar-vector-mark svg {
+        transform: none;
+    }
+}
+
+/* STELLAR — NAVIGATION ALIGNMENT */
+
+.topbar {
+    align-items: center !important;
+    min-height: 72px;
+    box-sizing: border-box;
+}
+
+.topbar .brand {
+    display: flex;
+    align-items: center !important;
+    align-self: center;
+    margin-block: 0;
+    padding-block: 0;
+}
+
+.topbar .brand > span:last-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+.topbar .brand strong {
+    line-height: 1.2;
+    margin: 0;
+}
+
+.topbar .brand small {
+    line-height: 1.3;
+    margin: 0;
+}
+
+@media(max-width: 600px) {
+    .topbar {
+        min-height: 62px;
+    }
+
+    .topbar .brand small {
+        display: none;
+    }
+}
+
+
+/* STELLAR — SEAMLESS OVERVIEW RETURN */
+
+#page-overview.stellar-enter {
+    animation: none !important;
+}
+
+#page-overview #orbitalLanding {
+    background-color: #080f16;
+    isolation: isolate;
+}
+
+#orbitalLanding::before {
+    z-index: -4;
+}
+
+#orbitalLanding .stellar-earth-video {
+    z-index: -3;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+#page-overview.active {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+
+
+/* STELLAR_FRAME_CONTINUITY */
+
+#orbitalLanding .stellar-earth-video {
+    transition: none !important;
+    animation: none !important;
+}
+
+#orbitalLanding .stellar-frozen-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    z-index: -3;
+    filter: saturate(.8) brightness(.85);
+    transition: none !important;
+}
+
+#orbitalLanding::before {
+    animation: none !important;
+    transform: none !important;
+    z-index: -4;
+}
+
+#page-overview.stellar-enter {
+    animation: none !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #orbitalLanding .stellar-frozen-frame,
+    #orbitalLanding .stellar-earth-video {
+        display: none !important;
+    }
+}
+
+
+/* Remove decorative cinematic grid */
+
+#orbitalLanding .stellar-grid {
+    display: none !important;
+}
+
+
+/* STELLAR — SEAMLESS HERO ALIGNMENT */
+
+#page-overview.active {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+}
+
+#page-overview #orbitalLanding {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+    top: 0 !important;
+}
+
+#orbitalLanding .stellar-earth-video,
+#orbitalLanding .stellar-frozen-frame,
+#orbitalLanding::before {
+    inset: 0 !important;
+}
+
+body:has(#page-overview.active) .topbar {
+    margin-bottom: 0 !important;
+}
+
+
+
+/* STELLAR_HERO_EDGE_ALIGNMENT */
+
+body:has(#page-overview.active) > main {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+}
+
+#page-overview.active {
+    padding: 0 !important;
+    margin: 0 !important;
+    animation: none !important;
+    border: 0 !important;
+}
+
+#page-overview.active #orbitalLanding:not([hidden]) {
+    position: relative !important;
+    margin: 0 !important;
+    top: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+
+#orbitalLanding .stellar-earth-video,
+#orbitalLanding .stellar-frozen-frame {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    object-fit: cover;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #orbitalLanding .stellar-earth-video,
+    #orbitalLanding .stellar-frozen-frame {
+        display: none !important;
+    }
+}
+
+
+
+/* STELLAR_IMMERSIVE_NAVIGATION */
+
+:root {
+    --stellar-nav-height: 72px;
+}
+
+/* Navigation becomes part of the cinematic scene. */
+
+body:has(#page-overview.active #orbitalLanding:not([hidden]))
+.topbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    height: var(--stellar-nav-height);
+    background: transparent !important;
+    border-bottom: 1px solid transparent !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        backdrop-filter .35s ease;
+}
+
+/* Subtle readability gradient behind navigation. */
+
+body:has(#page-overview.active #orbitalLanding:not([hidden]))
+.topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -35px;
+    background: linear-gradient(
+        to bottom,
+        rgba(3, 9, 15, .65),
+        transparent
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Full-height cinematic background. */
+
+#page-overview.active:has(#orbitalLanding:not([hidden])) {
+    min-height: 100svh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#page-overview.active #orbitalLanding:not([hidden]) {
+    min-height: 100svh !important;
+    box-sizing: border-box;
+    padding-top: calc(
+        var(--stellar-nav-height) + 32px
+    ) !important;
+}
+
+/* Clean editorial navigation typography. */
+
+body:has(#page-overview.active)
+.topbar .primary-nav button {
+    position: relative;
+    border-bottom: none !important;
+    font-weight: 500;
+    transition: color .2s ease;
+}
+
+body:has(#page-overview.active)
+.topbar .primary-nav button:hover {
+    color: #ffffff;
+}
+
+body:has(#page-overview.active)
+.topbar .primary-nav button::after {
+    content: "";
+    position: absolute;
+    bottom: 17px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #ffffff;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+body:has(#page-overview.active)
+.topbar .primary-nav button.active::after {
+    transform: scaleX(1);
+    opacity: .85;
+}
+
+/* Minimal observation status. */
+
+body:has(#page-overview.active)
+.topbar .run-pill {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    font-weight: 500;
+}
+
+/* Solid navigation when scrolling. */
+
+body.stellar-nav-scrolled:has(#page-overview.active #orbitalLanding:not([hidden]))
+.topbar {
+    background: rgba(8, 15, 22, .94) !important;
+    border-bottom-color: #ffffff15 !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+body.stellar-nav-scrolled .topbar::before {
+    opacity: 0;
+}
+
+@media(max-width: 600px) {
+    :root {
+        --stellar-nav-height: 62px;
+    }
+
+    #page-overview.active #orbitalLanding:not([hidden]) {
+        padding-top: 86px !important;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .topbar,
+    .topbar .primary-nav button::after {
+        transition: none !important;
+    }
+}
+
+
+/* Hide experimental status on Overview only */
+
+body:has(#page-overview.active) .topbar .run-pill {
+    visibility: hidden !important;
+    pointer-events: none;
+}

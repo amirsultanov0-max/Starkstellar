@@ -782,3 +782,49 @@ summary:focus-visible {
         width: 100%;
     }
 }
+
+/* Research Studio: outer frame only; original Studio styling is untouched. */
+.studio-page{padding:0;max-width:none;width:100%;}
+#studioFrame{display:block;width:100%;height:calc(100dvh - 76px);min-height:460px;border:0;}
+@media(max-width:700px){#studioFrame{height:calc(100dvh - 130px)}.mobile-nav button{font-size:10px;padding:0 3px}}
+
+
+/* Native Research Studio integration */
+#researchStudioHost{
+    display:block;
+    width:100%;
+    min-width:0;
+}
+#page-studio.active{
+    display:block;
+    width:100%;
+}
+
+/* V4.0 */
+.v40-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;background:#f6faf7;border:1px solid #dce6de;border-radius:12px;margin-bottom:16px}.v40-bar a{color:#245541;font-size:13px}.v40-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.v40-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:white;border:1px solid #dce6de;border-radius:14px;padding:16px;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}.v40-card:hover{transform:translateY(-2px);border-color:var(--category)}.v40-card strong{font-size:28px;color:var(--category)}.v40-card small{color:#66776d}.v40-layers{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid #dde6df;font-size:12px}.v40-layers label{display:flex;align-items:center;gap:7px}.v40-layers i{width:9px;height:9px;border-radius:2px}.v40-layers input{accent-color:#245541}.v40-evidence{padding:12px;background:#f6faf7;border-radius:10px;margin:10px 0;font-size:12px}@media(max-width:900px){.v40-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){.v40-card{transition:none}}
+
+
+/* V42_OVERVIEW_CLEANUP */
+
+#page-overview .overview-grid > .hero-card {
+    display: none;
+}
+
+#page-overview .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#page-overview .priority-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#page-overview .orbital-pilot-anchor {
+    margin-bottom: 20px;
+}
+
+#page-overview .overview-metrics {
+    margin-top: 20px;
+}
+
+#page-overview > :not(#orbitalLanding) { display: none !important; }

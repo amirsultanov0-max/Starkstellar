@@ -48,3 +48,44 @@ ml/data/*.npy
 *.gpkg
 *.qgz
 docs/*.pdf
+
+research_evidence/
+
+research_evidence/
+
+research_evidence/
+
+# Local backups
+*.bak
+
+# Local backups
+*.bak
+
+# Cinematic video assets
+app/assets/cinematic/*.mp4
+
+# Generated intelligence data
+app/intelligence-data/
+
+# Generated ML data and inference outputs
+ml/data/processed/
+ml/experiments/v1_inference/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# Local research materials
+/docs/Illegal Construction Monitoring.pdf
+/ml/data/rgb_comparison.png
+/ml/data/valid_mask.npy

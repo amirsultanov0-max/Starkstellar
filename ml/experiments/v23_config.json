@@ -1,0 +1,36 @@
+{
+  "experiment": "starkstellar_v23",
+  "architecture": "SiameseUNetV23",
+  "trainable_parameters": 554193,
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12"
+  ],
+  "patch_size": 64,
+  "train_stride": 32,
+  "validation_stride": 64,
+  "batch_size": 16,
+  "max_epochs": 30,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "positive_weight": 5.0,
+  "optimizer": "AdamW",
+  "loss": "WeightedBCE+Dice",
+  "seed": 42,
+  "early_stopping_patience": 7,
+  "primary_metric": "f1",
+  "pretrained": false,
+  "device": "mps",
+  "validation_cities": [
+    "beirut",
+    "nantes",
+    "pisa"
+  ],
+  "status": "planned",
+  "temporal_fusion": "before + after + absolute_difference",
+  "research_hypothesis": "Learnable temporal fusion at every encoder scale improves geographical generalization over absolute differences."
+}

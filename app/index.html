@@ -1,25 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- STELLAR_FIRST_PAINT_GUARD -->
+<style>
+html.stellar-boot {
+    background: #030609 !important;
+}
+
+html.stellar-boot body {
+    visibility: hidden;
+}
+</style>
+
+<script>
+(function () {
+    try {
+        const firstVisit = !sessionStorage.getItem(
+            'starkstellar-orbital-v1'
+        );
+
+        const overview = !location.hash ||
+            location.hash === '#overview';
+
+        const customRun = new URLSearchParams(
+            location.search
+        ).has('run');
+
+        const reduced = matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (!firstVisit || !overview ||
+            customRun || reduced) return;
+
+        const root = document.documentElement;
+        root.classList.add('stellar-boot');
+
+        function reveal() {
+            root.classList.remove('stellar-boot');
+            observer.disconnect();
+        }
+
+        const observer = new MutationObserver(() => {
+            if (document.querySelector(
+                '.stellar-spacecraft-scene'
+            )) reveal();
+        });
+
+        observer.observe(root, {
+            childList: true,
+            subtree: true
+        });
+
+        setTimeout(reveal, 2300);
+    } catch (error) {
+        document.documentElement.classList.remove(
+            'stellar-boot'
+        );
+    }
+})();
+</script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Starkstellar · Construction Change Review</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./orbital.css">
+  <link rel="stylesheet" href="./cinematic.css">
+  <link rel="stylesheet" href="./motion.css?v=1796511622">
+
+  <!-- STELLAR_ASSET_PRELOAD -->
+  <link rel="preload" as="image"
+        href="./assets/cinematic/spacecraft-4k.jpg"
+        fetchpriority="high">
+  <link rel="preload" as="image"
+        href="./assets/cinematic/earth-borderless-poster.jpg">
+
+
+
+<link rel="icon" type="image/svg+xml"
+      href="./assets/cinematic/starkstellar-icon.svg">
+<link rel="stylesheet" href="./review.css?v=1796509544">
+<link rel="stylesheet" href="./inspection.css?v=1796509813">
+<link rel="stylesheet" href="./analysis.css?v=1796512473">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#overview" aria-label="Starkstellar overview"><span class="brand-mark">S</span><span><strong>Starkstellar</strong><small>Earth observation &amp; intelligence</small></span></a>
-    <nav class="primary-nav" aria-label="Main navigation"><button data-page="overview" class="active">Overview</button><button data-page="review">Review</button><button data-page="comparisons">Comparisons</button><button data-page="results">Results</button></nav>
+    <a class="brand" href="#overview" aria-label="Starkstellar overview">
+<span class="brand-mark stellar-vector-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+<g transform="rotate(35 60 60)"
+   stroke="currentColor" stroke-width="2.5"
+   fill="none">
+    <rect x="7" y="50" width="29"
+          height="20" rx="2"/>
+    <rect x="84" y="50" width="29"
+          height="20" rx="2"/>
+    <path d="M17 50V70 M26 50V70
+             M94 50V70 M103 50V70
+             M7 60H36 M84 60H113"/>
+    <circle cx="60" cy="60" r="24"/>
+    <circle cx="60" cy="60" r="17"/>
+    <circle cx="60" cy="60" r="7"
+            fill="currentColor"/>
+</g>
+</svg></span><span><strong>Starkstellar</strong><small>Earth observation &amp; intelligence</small></span></a>
+    <nav class="primary-nav" aria-label="Main navigation"><button data-page="overview" class="active">Home</button><button data-page="review">Monitor</button><button data-page="comparisons">Analysis</button><button data-page="results">Reports</button><button data-page="studio">Research</button></nav>
     <div class="run-pill"><i></i><span id="projectLabel">New Tashkent · 2023–25</span></div>
   </header>
   <main>
     <section id="page-overview" class="page overview-page active" aria-labelledby="overviewTitle">
 
 <section id="orbitalLanding" class="orbital-landing" aria-labelledby="orbitalTitle">
-  <div class="orbital-kicker"><span>EARTH OBSERVATION / 2026</span><span>STARKSTELLAR / 01</span></div>
-  <h1 id="orbitalTitle">Understanding change<br><em>from above.</em></h1>
-  <p class="orbital-lead">A geospatial monitoring platform for identifying potential construction-related changes through satellite imagery and evidence-based analysis.</p>
+
+  <div class="stellar-grid" aria-hidden="true"></div>
+  <h1 id="orbitalTitle">The Earth changes.<br><em>We see it.</em></h1>
+  <p class="orbital-lead">Satellite intelligence for a changing world. Observe geographical change, explore the evidence and understand how our landscape evolves.</p>
   <div class="orbital-actions"><button type="button" id="orbitalExplore">Explore the pilot <span aria-hidden="true">→</span></button><button type="button" id="orbitalMethod">Our methodology <span aria-hidden="true">↗</span></button></div>
   <figure class="orbital-figure">
     <div class="orbital-comparison" id="orbitalComparison" style="--split:50%">
@@ -29,10 +124,10 @@
       <span class="orbital-divider" aria-hidden="true"><span>↔</span></span>
       <input id="orbitalSwipe" type="range" min="0" max="100" value="50" aria-label="Adjust before and after satellite comparison">
     </div>
-    <figcaption>FIG. 01 — New Tashkent · Sentinel-2 multispectral observation <span>Drag to compare · Cropped overview</span></figcaption>
+    <figcaption><span>Drag to compare · Cropped overview</span></figcaption>
   </figure>
   <div class="orbital-figures"><div><strong>526.86 km²</strong><small>Usable pilot coverage</small></div><div><strong>2023–2025</strong><small>Observation period</small></div><div><strong id="orbitalCount">—</strong><small>Candidate sites for review</small></div></div>
-  <p class="orbital-credit">Developed for the Uzspace Hackathon · Starkstellar Research &amp; Engineering</p>
+
   <div id="welcomeSection" hidden></div><div id="platformWorkflow" hidden></div><div id="pilotDashboard" hidden></div>
 </section>
 <div id="orbitalPilotAnchor" class="orbital-pilot-anchor"><span>RESEARCH PILOT / 02</span></div>
@@ -41,15 +136,178 @@
       <div class="overview-metrics"><div class="metric-card"><strong id="overviewCount">—</strong><b>Candidate sites</b><small>Physical changes for review</small></div><div class="metric-card"><strong id="overviewArea">—</strong><b>Candidate area</b><small>Approximate mapped area</small></div><div class="metric-card"><strong id="overviewDiagnostic">—</strong><b>Diagnostic points</b><small id="overviewDiagnosticNote">Exploratory image-based check</small></div></div>
     </section>
     <section id="page-review" class="page review-page" aria-label="Review sites">
-      <aside id="queuePanel" class="queue-panel"><div class="queue-heading"><div><h1>Review sites</h1><p id="queueTotal">Loading candidates…</p></div><button id="collapseQueue" class="icon-button" aria-label="Collapse queue">‹</button></div><div class="queue-search"><input id="search" type="search" placeholder="Search site ID" aria-label="Search site ID"><select id="filter" aria-label="Filter sites"><option value="all">All sites</option><option value="nonfarm">Lower crop risk</option><option value="farm">Crop risk</option></select></div><div id="queueCaption" class="queue-caption">Loading sites…</div><div id="siteList" class="site-list"></div><button id="loadMore" class="show-more">Show more sites</button></aside>
+      <aside id="queuePanel" class="queue-panel"><div class="queue-heading"><div><h1>Candidates</h1><p id="queueTotal">Loading candidates…</p></div><button id="collapseQueue" class="icon-button" aria-label="Collapse queue">‹</button></div><div class="queue-search"><input id="search" type="search" placeholder="Search candidates" aria-label="Search site ID"><select id="filter" aria-label="Filter sites"><option value="all">All sites</option><option value="nonfarm">Lower crop risk</option><option value="farm">Crop risk</option></select></div><div id="queueCaption" class="queue-caption">Loading sites…</div><div id="siteList" class="site-list"></div><button id="loadMore" class="show-more">Show more sites</button></aside>
       <div class="map-area"><canvas id="mapCanvas" aria-label="Interactive before and after satellite imagery"></canvas><div class="map-head"><div><strong id="mapTitle">New Tashkent</strong><small id="mapSubtitle">17 Aug 2023 / 16 Aug 2025 · 10 m imagery</small></div></div><div class="map-tools"><button id="toggleQueue" class="icon-button" aria-label="Toggle queue">☰</button><button id="zoomOut" class="icon-button" aria-label="Zoom out">−</button><button id="zoomIn" class="icon-button" aria-label="Zoom in">+</button><button id="resetView" class="icon-button" aria-label="Fit imagery">Fit</button><button id="focusSite" class="icon-button" aria-label="Focus selected site">Focus</button></div><div class="compare-box"><div><label for="compare">Before / after swipe</label><span id="compareValue">50%</span></div><input id="compare" type="range" min="0" max="100" value="50"><label class="outline-check"><input id="allPolygons" type="checkbox"> Show all candidate outlines</label></div><button id="mobileQueue" class="mobile-queue-button">Review queue <span id="mobileQueueCount"></span></button></div>
-      <aside id="detailPanel" class="detail-panel" aria-label="Selected site evidence"><div class="detail-top"><span class="eyebrow">SITE EVIDENCE</span><button id="closeDetail" class="icon-button" aria-label="Close site details">×</button></div><div id="detailContent"></div></aside>
+      <aside id="detailPanel" class="detail-panel" aria-label="Selected site evidence"><div class="detail-top"><span class="eyebrow">Inspection</span><button id="closeDetail" class="icon-button" aria-label="Close site details">×</button></div><div id="detailContent"></div></aside>
     </section>
     <section id="page-comparisons" class="page content-page" aria-labelledby="comparisonsTitle"><div class="page-heading"><div><h1 id="comparisonsTitle">Image comparisons</h1><p>Create a new run or return to a previous analysis.</p></div></div><div class="content-grid"><div class="content-card"><h2>New comparison</h2><p>Upload a compatible dated image pair and an area boundary. Processing begins after the files are checked.</p><form id="importForm" class="import-form"><div class="form-grid"><label>Before image · six-band GeoTIFF<input name="before" type="file" accept=".tif,.tiff" required></label><label>After image · six-band GeoTIFF<input name="after" type="file" accept=".tif,.tiff" required></label><label>Before date<input name="period_1" type="date" required></label><label>After date<input name="period_2" type="date" required></label></div><label>Area boundary · GeoPackage or GeoJSON<input name="boundary" type="file" accept=".gpkg,.geojson" required></label><details><summary>Scene classification masks (optional)</summary><div class="form-grid"><label>Before SCL<input name="scl_before" type="file" accept=".tif,.tiff"></label><label>After SCL<input name="scl_after" type="file" accept=".tif,.tiff"></label></div></details><p class="field-help">Band order: B02, B03, B04, B08, B11, B12. The first image must use a projected metre-based CRS and DN / 10000 reflectance. Without SCL masks, clouds and shadows are not automatically removed.</p><div class="form-actions"><span id="importStatus" role="status"></span><button type="submit" class="primary-button">Process image pair <span aria-hidden="true">→</span></button></div></form></div><aside><div class="content-card"><h2>Available runs</h2><div id="recentRuns" class="recent-runs"><p>Loading runs…</p></div></div><div class="hint-card"><h3>What happens next</h3><p>The service checks that the images and boundary overlap, aligns the second image, and creates a new review run. A run is a rule-based candidate list, not a trained model or verified construction inventory.</p></div></aside></div></section>
     <section id="page-results" class="page content-page" aria-labelledby="resultsTitle"><div class="page-heading"><div><h1 id="resultsTitle">Results &amp; exports</h1><p id="resultsSubtitle">New Tashkent · exploratory rule-based analysis</p></div></div><div class="overview-metrics"><div class="metric-card"><strong id="resultCount">—</strong><b>Candidate sites</b><small>Post-filter physical changes</small></div><div class="metric-card"><strong id="resultArea">—</strong><b>Candidate area</b><small>Approximate, inside the area boundary</small></div><div class="metric-card"><strong id="resultDiagnostic">—</strong><b>Diagnostic points</b><small id="resultDiagnosticNote">Exploratory image-based check</small></div></div><div class="content-grid results-grid"><div class="content-card"><h2>Image-based diagnostic</h2><p id="validationNote">These 26 reference labels are image-derived, not field-verified. An earlier diagnostic was viewed before the crop filter was refined, so these results are exploratory.</p><div id="validationStats" class="diagnostic-list"></div><h3>Method provenance</h3><p><strong>Active detector: V0 mathematical baseline.</strong> The deployed engine uses spectral and spatial rules. V1 was independently trained on synthetic examples but failed real-image transfer testing. V2 is a custom 488,433-parameter Siamese U-Net whose architecture has passed engineering tests; real-data training is pending. No independently established construction detection accuracy is claimed.</p></div><div class="content-card"><h2>Download results</h2><p>These files contain the full post-filter candidate set for this run.</p><div class="download-list"><a id="queueDownload" href="../outputs/review_queue.csv" download><strong>Review queue</strong><small>CSV · all candidate sites</small><span>↓</span></a><a id="polygonsDownload" href="../outputs/candidate_sites.gpkg" download><strong>Candidate polygons</strong><small>GeoPackage · projected CRS</small><span>↓</span></a><a id="summaryDownload" href="../outputs/summary_metrics.csv" download><strong>Summary metrics</strong><small>CSV · count and area</small><span>↓</span></a><a id="validationDownload" href="../outputs/validation_results.csv" download><strong>Diagnostic points</strong><small>CSV · 26 image-based references</small><span>↓</span></a><a id="annotationDownload" href="/api/annotations?run=pilot" download="team_visual_annotations.json"><strong>Team visual annotations</strong><small>JSON · saved locally by reviewers</small><span>↓</span></a></div></div></div><div class="limitation"><h3>How to read this result</h3><p>Physical change is not proof of construction or legal status. Crop turnover can create false alerts, and filtering can miss real changes. Every detector alert remains <code>requires_review</code>; team visual annotations are separate and do not establish permit status.</p></div></section>
+<section id="page-studio" class="page studio-page" aria-label="Research Studio">
+  <div id="researchStudioHost"></div>
+</section>
   </main>
-  <nav class="mobile-nav" aria-label="Mobile navigation"><button data-page="overview">Overview</button><button data-page="review">Review</button><button data-page="comparisons">Compare</button><button data-page="results">Results</button></nav>
-  <script src="./app.js" defer></script>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button data-page="overview">Home</button><button data-page="review">Monitor</button><button data-page="comparisons">Analysis</button><button data-page="results">Reports</button><button data-page="studio">Research</button></nav>
+  <script src="./research-studio.js" defer></script>
+  <script src="./app.js?v=20261206034016" defer></script>
   <script src="./orbital.js" defer></script>
+  <script src="./motion.js?v=1796511622" defer></script>
+
+<!-- STELLAR_QUEUE_RESTORE -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const queue = document.getElementById('queuePanel');
+    const page = document.getElementById('page-review');
+    const collapse = document.getElementById('collapseQueue');
+    const toggle = document.getElementById('toggleQueue');
+
+    if (!queue || !page || !collapse || !toggle) return;
+
+    const restore = document.createElement('button');
+
+    restore.id = 'stellarRestoreQueue';
+    restore.type = 'button';
+    restore.className = 'stellar-restore-queue';
+    restore.title = 'Expand review queue';
+    restore.setAttribute(
+        'aria-label', 'Expand review queue'
+    );
+    restore.setAttribute('aria-controls', 'queuePanel');
+
+    restore.innerHTML = `
+        <svg viewBox="0 0 24 24" width="21" height="21"
+             fill="none" stroke="currentColor"
+             stroke-width="1.6"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M9 4v16 M13 9l3 3-3 3"/>
+        </svg>`;
+
+    restore.hidden = true;
+    page.appendChild(restore);
+
+    collapse.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18"
+             fill="none" stroke="currentColor"
+             stroke-width="1.6"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M9 4v16 M16 9l-3 3 3 3"/>
+        </svg>`;
+
+    function syncQueue() {
+        const collapsed =
+            queue.classList.contains('collapsed') ||
+            queue.hidden;
+
+        restore.hidden =
+            !collapsed || window.innerWidth <= 700;
+
+        collapse.setAttribute(
+            'aria-expanded', String(!collapsed)
+        );
+
+        toggle.setAttribute(
+            'aria-expanded', String(!collapsed)
+        );
+    }
+
+    restore.addEventListener('click', () => {
+        queue.hidden = false;
+        queue.classList.remove('collapsed');
+        syncQueue();
+
+        window.dispatchEvent(new Event('resize'));
+
+        requestAnimationFrame(() => collapse.focus());
+    });
+
+    new MutationObserver(syncQueue).observe(queue, {
+        attributes: true,
+        attributeFilter: ['class', 'hidden']
+    });
+
+    window.addEventListener('resize', syncQueue);
+
+    syncQueue();
+});
+</script>
+
+
+<!-- STELLAR_REFINED_CONTROLS -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const get = id => document.getElementById(id);
+
+    const icons = {
+        zoomOut: '<path d="M5 12h14"/>',
+        zoomIn: '<path d="M5 12h14M12 5v14"/>',
+        resetView: '<path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>',
+        focusSite: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'
+    };
+
+    for (const [id, path] of Object.entries(icons)) {
+        const button = get(id);
+        if (!button) continue;
+
+        const label = id === 'resetView'
+            ? 'Fit'
+            : id === 'focusSite' ? 'Focus' : '';
+
+        button.innerHTML = `
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">${path}</svg>
+            ${label ? `<span>${label}</span>` : ''}
+        `;
+
+        button.title = button.getAttribute('aria-label');
+    }
+
+    const box = document.querySelector(
+        '#page-review .compare-box'
+    );
+
+    if (!box) return;
+
+    const range = get('compare');
+
+    function updateRange() {
+        if (!range) return;
+        range.style.setProperty(
+            '--position', range.value + '%'
+        );
+    }
+
+    if (range) {
+        range.addEventListener('input', updateRange);
+        updateRange();
+    }
+
+    function refineLayers() {
+        box.querySelectorAll(
+            'input[data-v40-layer]'
+        ).forEach(input => {
+            const label = input.closest('label');
+            if (label) {
+                label.classList.add('stellar-layer-chip');
+            }
+        });
+    }
+
+    new MutationObserver(refineLayers).observe(box, {
+        childList: true,
+        subtree: true
+    });
+
+    refineLayers();
+});
+</script>
+\n<script src="./analysis.js?v=1796512473"></script>
 </body>
 </html>
