@@ -64,6 +64,10 @@ export default {
     if (request.method === 'POST' && request.headers.get('Origin') !== origin) {
       return new Response('Submit changes from the Starkstellar dashboard.', { status: 403, headers });
     }
+    if (new URL(request.url).pathname === '/') {
+      return Response.redirect(new URL('/app/index.html', request.url), 302);
+    }
+
     try {
       const upstream = await env.STARKSTELLAR.getByName('preview').fetch(request);
       const response = new Response(upstream.body, upstream);
