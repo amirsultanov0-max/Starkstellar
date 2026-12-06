@@ -59,7 +59,8 @@ export default {
     }
     const publicImport =
       request.method === 'POST' &&
-      new URL(request.url).pathname === '/api/import';
+      ['/api/import', '/research-studio/label']
+        .includes(new URL(request.url).pathname);
 
     if (!['GET', 'HEAD'].includes(request.method) && !publicImport) {
       return new Response('Public preview is read-only.', { status: 403, headers });

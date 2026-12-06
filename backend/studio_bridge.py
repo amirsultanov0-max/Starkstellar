@@ -6,6 +6,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import importlib.util
 import html
+import hashlib
+import json
+import re
+import uuid
+from datetime import datetime, timezone
+from urllib.parse import parse_qs
 
 PREFIX = '/research-studio/'
 POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix='research-studio')
@@ -80,6 +86,72 @@ def serve(handler, method):
             if p == PREFIX:
                 return proxy.send('<!doctype html><meta charset="utf-8"><h2>Research Studio unavailable</h2><p>'+html.escape(str(exc))+'</p><p>Check the local data and restart the dashboard.</p>','text/html; charset=utf-8',503)
             return proxy.send('Research Studio unavailable: '+str(exc),'text/plain',503)
+        if handler.hosted and p in (PREFIX+'item', PREFIX+'label'):
+            token = handler.headers.get('X-Research-Session', '')
+
+            if not re.fullmatch(r'[a-f0-9]{64}', token):
+                return proxy.send('Invalid research session', 'text/plain', 400)
+
+            researcher = str(uuid.UUID(
+                bytes=hashlib.sha256(token.encode()).digest()[:16]
+            ))
+            table = 'starkstellar_research_votes'
+
+            try:
+                if method == 'GET':
+                    saved = {
+                        r['site_id']: r
+                        for r in handler.cloud.rows(
+                            table, order='site_id',
+                            dataset=f'eq.{mod.fp}',
+                            researcher_id=f'eq.{researcher}'
+                        )
+                        if r['site_id'] in mod.queue
+                    }
+
+                    q = parse_qs(urlsplit(handler.path).query)
+                    i = int(q.get('i', ['-1'])[0])
+                    if i == -1:
+                        i = next(
+                            (j for j,k in enumerate(mod.queue)
+                             if k not in saved),
+                            len(mod.queue)-1
+                        )
+                    i = max(0, min(i, len(mod.queue)-1))
+                    k = mod.queue[i]
+                    old = saved.get(k, {})
+
+                    return proxy.send(json.dumps(dict(
+                        id=k, area=mod.rows[k]['area'],
+                        index=i, total=len(mod.queue),
+                        completed=len(saved),
+                        label=old.get('label', ''),
+                        note=old.get('note', '')
+                    )))
+
+                n = int(handler.headers.get('Content-Length', '0'))
+                if not 0 < n <= 20000:
+                    return proxy.send('Invalid submission', 'text/plain', 400)
+
+                v = json.loads(handler.rfile.read(n))
+                if v.get('id') not in mod.queue or v.get('label') not in mod.CLASSES:
+                    return proxy.send('Invalid label', 'text/plain', 400)
+
+                handler.cloud.save(table, {
+                    'dataset': mod.fp,
+                    'site_id': v['id'],
+                    'researcher_id': researcher,
+                    'label': v['label'],
+                    'note': str(v.get('note', ''))[:2000],
+                    'updated_utc': datetime.now(timezone.utc).isoformat()
+                })
+                return proxy.send('{"saved":true}')
+
+            except Exception:
+                return proxy.send(
+                    'Research request failed', 'text/plain', 503
+                )
+
         if method=='GET': mod.Handler.do_GET(proxy)
         else: mod.Handler.do_POST(proxy)
     POOL.submit(work).result()
