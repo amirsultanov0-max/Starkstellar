@@ -6,7 +6,6 @@
 
 - **Zayd Pulatov** — Team Leader, Data Collector
 - **Amirbek Sultonov** — Main Developer
-- **Mehridin Bohodirov** — AI Trainer
 
 ---
 
